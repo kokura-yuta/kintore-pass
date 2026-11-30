@@ -21,10 +21,10 @@ export function PremiumScreen({ title, children }: { title: string; children: Re
           <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={styles.placeholder}>
             {[0, 1, 2, 3].map((item) => <View key={item} style={styles.sample}><View style={styles.line} /><View style={[styles.line, { width: '55%' }]} /></View>)}
           </View>
-          <BlurView intensity={35} tint="dark" style={StyleSheet.absoluteFill} />
+          <BlurView intensity={35} tint="light" style={StyleSheet.absoluteFill} />
           <View style={styles.overlay}>
             <View style={styles.card}>
-              {plan.error ? <><Text style={styles.title}>プランを確認できませんでした</Text><Text style={styles.description}>{plan.error}</Text><Pressable onPress={plan.refresh} style={styles.button}><Text style={styles.buttonText}>もう一度確認する</Text></Pressable></> : !plan.data && !plan.isFreePreview ? <><ActivityIndicator color="#73E7FF" /><Text style={styles.description}>プランを確認しています…</Text></> : <>
+              {plan.error ? <><Text style={styles.title}>プランを確認できませんでした</Text><Text style={styles.description}>{plan.error}</Text><Pressable onPress={plan.refresh} style={styles.button}><Text style={styles.buttonText}>もう一度確認する</Text></Pressable></> : !plan.data && !plan.isFreePreview ? <><ActivityIndicator color="#0A7EA4" /><Text style={styles.description}>プランを確認しています…</Text></> : <>
                 <Text style={styles.eyebrow}>PREMIUM</Text>
                 <Text style={styles.title}>{title}を利用する</Text>
                 <Text style={styles.description}>現在はFreeプランです。AI機能はPremiumまたは無料体験中に利用できます。</Text>
@@ -42,18 +42,18 @@ export function PremiumScreen({ title, children }: { title: string; children: Re
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#050A0F' }, area: { flex: 1 },
+  screen: { flex: 1, backgroundColor: '#F2F2F7' }, area: { flex: 1 },
   content: { flexGrow: 1, padding: 20, gap: 20 },
-  title: { color: '#F4F6F3', fontSize: 22, fontWeight: '700' },
-  preview: { flexGrow: 1, minHeight: 420, overflow: 'hidden', borderRadius: 24, backgroundColor: '#0C151D' },
+  title: { color: '#000000', fontSize: 22, fontWeight: '700' },
+  preview: { flexGrow: 1, minHeight: 420, overflow: 'hidden', borderRadius: 24, backgroundColor: '#FFFFFF' },
   placeholder: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, padding: 20, gap: 24 },
-  sample: { height: 90, padding: 20, gap: 12, borderRadius: 16, backgroundColor: '#173341' },
-  line: { height: 10, width: '80%', backgroundColor: '#40788B', borderRadius: 5 },
+  sample: { height: 90, padding: 20, gap: 12, borderRadius: 16, backgroundColor: '#E4F2F7' },
+  line: { height: 10, width: '80%', backgroundColor: '#A9D6E5', borderRadius: 5 },
   overlay: { flex: 1, justifyContent: 'center', padding: 16, backgroundColor: '#050A0F66' },
-  card: { padding: 22, gap: 16, borderWidth: 1, borderColor: '#295361', borderRadius: 20, backgroundColor: '#0C151DF2' },
-  eyebrow: { color: '#73E7FF', letterSpacing: 2, fontSize: 12, fontWeight: '700' },
-  description: { color: '#B2C3CD', fontSize: 14, lineHeight: 22 },
-  button: { minHeight: 50, borderRadius: 14, backgroundColor: '#00D4FF', justifyContent: 'center', alignItems: 'center', padding: 12 },
-  buttonText: { color: '#050A0F', fontWeight: '700', fontSize: 15 },
-  note: { color: '#91A6B2', fontSize: 12, lineHeight: 18 }, back: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+  card: { padding: 22, gap: 16, borderWidth: 1, borderColor: '#A9D6E5', borderRadius: 20, backgroundColor: '#0C151DF2' },
+  eyebrow: { color: '#0A7EA4', letterSpacing: 2, fontSize: 14, fontWeight: '700' },
+  description: { color: '#6C6C70', fontSize: 16, lineHeight: 22 },
+  button: { minHeight: 50, borderRadius: 14, backgroundColor: '#0A7EA4', justifyContent: 'center', alignItems: 'center', padding: 12 },
+  buttonText: { color: '#FFFFFF', fontWeight: '700', fontSize: 15 },
+  note: { color: '#6C6C70', fontSize: 14, lineHeight: 18 }, back: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
 });

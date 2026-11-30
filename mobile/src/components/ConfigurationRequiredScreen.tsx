@@ -21,20 +21,20 @@ export function ConfigurationRequiredScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#050A0F' },
+  screen: { flex: 1, backgroundColor: '#F2F2F7' },
   safeArea: { flex: 1, justifyContent: 'center', paddingHorizontal: 24 },
-  eyebrow: { color: '#73E7FF', fontSize: 11, fontWeight: '600', letterSpacing: 1.8 },
-  title: { marginTop: 10, color: '#F4F6F3', fontSize: 30, fontWeight: '700' },
-  description: { marginTop: 14, color: '#99AAB4', fontSize: 14, lineHeight: 22 },
+  eyebrow: { color: '#0A7EA4', fontSize: 13, fontWeight: '600', letterSpacing: 1.8 },
+  title: { marginTop: 10, color: '#000000', fontSize: 30, fontWeight: '700' },
+  description: { marginTop: 14, color: '#6C6C70', fontSize: 16, lineHeight: 22 },
   notice: {
     marginTop: 24,
     padding: 18,
-    borderWidth: 1,
-    borderColor: '#203441',
+    borderWidth: 0,
+    borderColor: '#E5E5EA',
     borderRadius: 14,
-    backgroundColor: '#0C151D',
+    backgroundColor: '#FFFFFF',
   },
-  noticeLabel: { color: '#99AAB4', fontSize: 11 },
-  code: { marginTop: 8, color: '#73E7FF', fontSize: 12, fontWeight: '700' },
-  warning: { marginTop: 16, color: '#FF8D98', fontSize: 12 },
+  noticeLabel: { color: '#6C6C70', fontSize: 13 },
+  code: { marginTop: 8, color: '#0A7EA4', fontSize: 14, fontWeight: '700' },
+  warning: { marginTop: 16, color: '#D70015', fontSize: 14 },
 });

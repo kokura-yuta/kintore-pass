@@ -40,37 +40,37 @@ export default function FriendsScreen() {
     finally{setBusy(false);}
   }
   function safetyActions(relation:Relation){return <View><ActionButton busy={busy} label="通報する" onPress={()=>setReportTarget(relation)}/><ActionButton busy={busy} label="ブロックする" onPress={()=>block(relation.id)}/></View>;}
-  const text={color:'#F4F6F3',fontSize:14};const card={padding:16,gap:10,borderWidth:1,borderColor:'#203441',borderRadius:16,backgroundColor:'#0C151D'};
+  const text={color:'#000000',fontSize:16};const card={padding:16,gap:10,borderWidth: 0,borderColor:'#E5E5EA',borderRadius:16,backgroundColor:'#FFFFFF'};
   const friends=relations.filter(r=>r.status==='accepted');
   const incoming=relations.filter(r=>r.status==='pending'&&!r.outgoing);
   const outgoing=relations.filter(r=>r.status==='pending'&&r.outgoing);
-  return <SafeAreaView style={{flex:1,backgroundColor:'#050A0F'}}>
+  return <SafeAreaView style={{flex:1,backgroundColor:'#F2F2F7'}}>
     <KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS==='android'?'height':undefined}>
     <ScrollView ref={scrollRef} automaticallyAdjustKeyboardInsets keyboardDismissMode={Platform.OS==='ios'?'interactive':'on-drag'} keyboardShouldPersistTaps="handled" contentContainerStyle={{padding:20,paddingBottom:120,gap:16}}>
     <ActionButton busy={busy} label="‹ マイページへ" onPress={()=>router.back()}/>
     <View style={styles.headingRow}><Text style={styles.title}>友達</Text><Pressable accessibilityRole="button" accessibilityLabel="友達の公開設定を開く" accessibilityState={{expanded:showSettings}} onPress={()=>setShowSettings(v=>!v)} style={styles.settingsButton}><Text style={styles.settingsIcon}>＋</Text><Text style={styles.settingsLabel}>設定</Text></Pressable></View>
     <View onLayout={event=>{searchTop.current=event.nativeEvent.layout.y;}}>
-      <View style={styles.searchRow}><View style={styles.searchField}><Text style={styles.searchIcon}>⌕</Text><TextInput accessibilityLabel="友達のユーザーIDまたはメールアドレス" placeholder="ユーザーIDで検索" placeholderTextColor="#858D94" autoCapitalize="none" autoCorrect={false} returnKeyType="search" onSubmitEditing={search} onFocus={()=>{scrollRef.current?.scrollTo({y:Math.max(0,searchTop.current-20),animated:true});}} value={query} onChangeText={v=>{setQuery(v);setResults([]);}} maxLength={254} style={styles.searchInput}/></View><Pressable accessibilityRole="button" accessibilityLabel="検索" disabled={busy||!query.trim()} onPress={search} style={[styles.searchButton,(busy||!query.trim())&&styles.disabled]}><Text style={styles.searchButtonText}>検索</Text></Pressable></View>
+      <View style={styles.searchRow}><View style={styles.searchField}><Text style={styles.searchIcon}>⌕</Text><TextInput accessibilityLabel="友達のユーザーIDまたはメールアドレス" placeholder="ユーザーIDで検索" placeholderTextColor="#6C6C70" autoCapitalize="none" autoCorrect={false} returnKeyType="search" onSubmitEditing={search} onFocus={()=>{scrollRef.current?.scrollTo({y:Math.max(0,searchTop.current-20),animated:true});}} value={query} onChangeText={v=>{setQuery(v);setResults([]);}} maxLength={254} style={styles.searchInput}/></View><Pressable accessibilityRole="button" accessibilityLabel="検索" disabled={busy||!query.trim()} onPress={search} style={[styles.searchButton,(busy||!query.trim())&&styles.disabled]}><Text style={styles.searchButtonText}>検索</Text></Pressable></View>
       <Text style={styles.caption}>IDまたは許可済みメールで完全一致検索 · 30回／日</Text>
       {results.map(r=><View style={styles.friendCard} key={r.id}><View style={styles.avatar}><Text style={styles.avatarText}>{r.name.slice(0,1).toUpperCase()}</Text></View><View style={styles.friendInfo}><Text style={styles.name}>{r.name}</Text><ActionButton busy={busy} label="友達申請を送る" onPress={()=>act({action:'request',targetId:r.id})}/><ActionButton busy={busy} label="ブロックする" onPress={()=>block(r.id)}/></View></View>)}
     </View>
-    {busy&&<ActivityIndicator color="#73E7FF"/>}{!!(error||friendError)&&<Text style={{color:'#ff8e83'}}>{error||friendError}</Text>}
+    {busy&&<ActivityIndicator color="#0A7EA4"/>}{!!(error||friendError)&&<Text style={{color:'#D70015'}}>{error||friendError}</Text>}
     {!!notice&&<Text style={text}>{notice}</Text>}
-    {settings?.socialSuspended&&<Text style={{color:'#ff8e83'}}>友達機能の公開が停止されています。運営へお問い合わせください。</Text>}
+    {settings?.socialSuspended&&<Text style={{color:'#D70015'}}>友達機能の公開が停止されています。運営へお問い合わせください。</Text>}
     {!settings&&<ActionButton busy={busy} label="再読み込み" onPress={()=>{reload().catch(e=>setError(e.message));}}/>}
     {showSettings&&settings&&<View style={card}><Text style={styles.sectionTitle}>プロフィール・公開設定</Text><Text selectable style={text}>あなたのユーザーID：{settings.id}</Text>
-      <Text style={text}>友達向けの表示名（本名を使う必要はありません）</Text><TextInput editable={!busy} value={settings.alias??''} maxLength={40} onChangeText={alias=>editSettings({alias})} style={{...text,borderColor:'#203441',borderWidth:1,padding:12}}/>
+      <Text style={text}>友達向けの表示名（本名を使う必要はありません）</Text><TextInput editable={!busy} value={settings.alias??''} maxLength={40} onChangeText={alias=>editSettings({alias})} style={{...text,borderColor:'#E5E5EA',borderWidth:1,padding:12}}/>
       <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}><Text style={text}>メールでの検索を許可</Text><Switch disabled={busy} accessibilityLabel="メールでの検索を許可" value={settings.emailSearchEnabled} onValueChange={emailSearchEnabled=>editSettings({emailSearchEnabled})}/></View>
       <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between'}}><Text style={text}>承認済み友達に記録を共有</Text><Switch disabled={busy} accessibilityLabel="承認済み友達に記録を共有" value={settings.shareTraining} onValueChange={shareTraining=>editSettings({shareTraining})}/></View>
       <Text style={text}>写真・体重・体脂肪率・AIチャット・記録メモは公開しません。設定変更は保存後に反映されます。</Text>
-      {hasChanges&&<Text style={{color:'#ffb454'}}>未保存の変更があります。下の保存ボタンで反映します。</Text>}
+      {hasChanges&&<Text style={{color:'#B25000'}}>未保存の変更があります。下の保存ボタンで反映します。</Text>}
       <ActionButton busy={busy} label="公開設定を保存" onPress={()=>{if(settings.shareTraining||settings.emailSearchEnabled)Alert.alert('公開設定の確認','許可した検索・記録共有が有効になります。',[{text:'キャンセル'},{text:'保存',onPress:saveSettings}]);else void saveSettings();}}/>
     </View>}
     <Pressable accessibilityRole="button" accessibilityState={{expanded:showRequests}} onPress={()=>setShowRequests(v=>!v)} style={styles.requestButton}><Text style={styles.requestText}>友達申請 {incoming.length>0?`· 受信${incoming.length}件`:''}{outgoing.length>0?` · 送信${outgoing.length}件`:''}</Text><Text style={styles.chevron}>{showRequests?'⌃':'⌄'}</Text></Pressable>
     {showRequests&&<View style={{gap:12}}><Text style={styles.sectionTitle}>受信した申請</Text>{!incoming.length&&<Text style={styles.caption}>申請はありません。</Text>}{incoming.map(r=><View style={card} key={r.id}><Text style={styles.name}>{r.name}</Text><ActionButton busy={busy} label="承認する" onPress={()=>act({action:'accept',targetId:r.id})}/><ActionButton busy={busy} label="拒否する" onPress={()=>act({action:'reject',targetId:r.id})}/>{safetyActions(r)}</View>)}<Text style={styles.sectionTitle}>送信した申請</Text>{!outgoing.length&&<Text style={styles.caption}>申請はありません。</Text>}{outgoing.map(r=><View style={card} key={r.id}><Text style={styles.name}>{r.name}</Text><ActionButton busy={busy} label="申請を取り消す" onPress={()=>act({action:'cancel',targetId:r.id})}/></View>)}</View>}
     {showSettings&&<FriendNotificationSettings friends={friends}/>}
     <View style={styles.headingRow}><Text style={styles.sectionTitle}>友達一覧</Text><Text style={styles.count}>{snapshot?`${friends.length}人`:'—'}</Text></View>
-    {!snapshot&&!friendError&&<View style={styles.emptyCard}><ActivityIndicator color="#73E7FF"/><Text style={styles.caption}>友達を確認しています…</Text></View>}
+    {!snapshot&&!friendError&&<View style={styles.emptyCard}><ActivityIndicator color="#0A7EA4"/><Text style={styles.caption}>友達を確認しています…</Text></View>}
     {snapshot&&!friends.length&&<View style={styles.emptyCard}><Text style={styles.emptyTitle}>友達を見つけよう</Text><Text style={styles.caption}>相手のユーザーIDを検索して申請できます。承認されると、ここに表示されます。</Text></View>}
     {friends.map(r=><View key={r.id} style={{gap:6}}>
       <Pressable accessibilityRole="button" accessibilityLabel={`${r.name} のカレンダーを開く`} disabled={busy} onPress={()=>router.push(`/friend-calendar?userId=${r.id}` as Href)} style={styles.friendCard}>
@@ -88,21 +88,21 @@ export default function FriendsScreen() {
     <View style={{flex:1,justifyContent:'center',padding:24,backgroundColor:'#000a'}}><View style={card}>
       <Text style={{...text,fontSize:22}}>通報する</Text><Text style={text}>対象：{reportTarget?.name}。理由を選んで運営へ送信してください。対象の表示名と公開中の種目名（最大20件）、双方のユーザーIDも運営へ送ります。写真・重量・体重・会話は送信しません。</Text>
       {([['harassment','嫌がらせ・脅迫'],['inappropriate','不適切な表示名・記録'],['spam','迷惑行為・スパム'],['other','その他']] as const).map(([reason,label])=><ActionButton key={reason} busy={busy} label={label} onPress={()=>{void sendReport(reason);}}/>)}
-      {!!error&&<Text style={{color:'#ff8e83'}}>{error}</Text>}<ActionButton busy={busy} label="キャンセル" onPress={()=>setReportTarget(null)}/>
+      {!!error&&<Text style={{color:'#D70015'}}>{error}</Text>}<ActionButton busy={busy} label="キャンセル" onPress={()=>setReportTarget(null)}/>
     </View></View>
   </Modal></SafeAreaView>;
 }
-function ActionButton({label,onPress,busy}:{label:string;onPress:()=>void;busy:boolean}){return <Pressable disabled={busy} onPress={onPress} accessibilityRole="button"><Text style={{color:'#73E7FF',paddingVertical:10,opacity:busy?0.5:1}}>{label}</Text></Pressable>;}
+function ActionButton({label,onPress,busy}:{label:string;onPress:()=>void;busy:boolean}){return <Pressable disabled={busy} onPress={onPress} accessibilityRole="button"><Text style={{color:'#0A7EA4',paddingVertical:10,opacity:busy?0.5:1}}>{label}</Text></Pressable>;}
 const styles=StyleSheet.create({
   headingRow:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:12},
-  title:{fontSize:30,fontWeight:'800',color:'#F4F6F3'},sectionTitle:{fontSize:21,fontWeight:'700',color:'#F4F6F3',flexShrink:1},
-  settingsButton:{minWidth:48,minHeight:48,alignItems:'center',justifyContent:'center'},settingsIcon:{color:'#F4F6F3',fontSize:28},settingsLabel:{color:'#939DA5',fontSize:11},
-  searchRow:{flexDirection:'row',alignItems:'center',gap:10},searchField:{flex:1,flexDirection:'row',alignItems:'center',backgroundColor:'#20262C',borderRadius:20,paddingHorizontal:14,minHeight:56},searchIcon:{fontSize:28,color:'#939DA5',marginRight:8},searchInput:{flex:1,minWidth:0,color:'#F4F6F3',fontSize:16,paddingVertical:16},
-  searchButton:{backgroundColor:'#F4F6F3',borderRadius:28,minHeight:50,minWidth:72,paddingHorizontal:18,justifyContent:'center',alignItems:'center'},searchButtonText:{color:'#050A0F',fontSize:16,fontWeight:'700'},disabled:{opacity:0.45},
-  caption:{color:'#939DA5',fontSize:12,lineHeight:19,marginTop:6},count:{color:'#939DA5',fontSize:14},
-  requestButton:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',minHeight:44},requestText:{color:'#73E7FF',fontSize:13},
-  friendCard:{flexDirection:'row',alignItems:'center',gap:14,padding:16,borderWidth:1,borderColor:'#24323C',borderRadius:24,backgroundColor:'#080F15'},manageButton:{alignSelf:'flex-end',minHeight:44,paddingHorizontal:12,justifyContent:'center'},
-  avatar:{width:48,height:48,borderRadius:24,backgroundColor:'#242D34',justifyContent:'center',alignItems:'center'},avatarText:{color:'#F4F6F3',fontSize:21,fontWeight:'700'},friendInfo:{flex:1,minWidth:0},name:{fontSize:19,fontWeight:'700',color:'#F4F6F3'},friendSubtitle:{color:'#939DA5',fontSize:13,lineHeight:21,marginTop:5},chevron:{color:'#939DA5',fontSize:26},
-  emptyCard:{padding:20,borderRadius:24,borderWidth:1,borderColor:'#24323C'},emptyTitle:{fontSize:17,fontWeight:'700',color:'#F4F6F3'},divider:{height:1,backgroundColor:'#202C35',marginVertical:8},
-  recordCard:{borderWidth:1,borderColor:'#24323C',borderRadius:24,padding:18,gap:18,backgroundColor:'#080F15'},badge:{backgroundColor:'#242D34',paddingHorizontal:12,paddingVertical:6,borderRadius:18},badgeText:{color:'#B6BEC4',fontSize:12},exerciseName:{color:'#F4F6F3',fontSize:16,fontWeight:'600'},detailButton:{borderRadius:28,borderWidth:1,borderColor:'#42505A',minHeight:48,alignItems:'center',justifyContent:'center',paddingHorizontal:12},detailText:{color:'#B6BEC4',fontSize:14,fontWeight:'600'},
+  title:{fontSize:30,fontWeight:'800',color:'#000000'},sectionTitle:{fontSize:21,fontWeight:'700',color:'#000000',flexShrink:1},
+  settingsButton:{minWidth:48,minHeight:48,alignItems:'center',justifyContent:'center'},settingsIcon:{color:'#000000',fontSize:28},settingsLabel:{color:'#6C6C70',fontSize:13},
+  searchRow:{flexDirection:'row',alignItems:'center',gap:10},searchField:{flex:1,flexDirection:'row',alignItems:'center',backgroundColor:'#E5E5EA',borderRadius:20,paddingHorizontal:14,minHeight:56},searchIcon:{fontSize:28,color:'#6C6C70',marginRight:8},searchInput:{flex:1,minWidth:0,color:'#000000',fontSize:16,paddingVertical:16},
+  searchButton:{backgroundColor:'#000000',borderRadius:28,minHeight:50,minWidth:72,paddingHorizontal:18,justifyContent:'center',alignItems:'center'},searchButtonText:{color: '#FFFFFF',fontSize:16,fontWeight:'700'},disabled:{opacity:0.45},
+  caption:{color:'#6C6C70',fontSize:14,lineHeight:19,marginTop:6},count:{color:'#6C6C70',fontSize:16},
+  requestButton:{flexDirection:'row',alignItems:'center',justifyContent:'space-between',minHeight:44},requestText:{color:'#0A7EA4',fontSize:15},
+  friendCard:{flexDirection:'row',alignItems:'center',gap:14,padding:16,borderWidth: 0,borderColor:'#E5E5EA',borderRadius:24,backgroundColor:'#FFFFFF'},manageButton:{alignSelf:'flex-end',minHeight:44,paddingHorizontal:12,justifyContent:'center'},
+  avatar:{width:48,height:48,borderRadius:24,backgroundColor:'#E5E5EA',justifyContent:'center',alignItems:'center'},avatarText:{color:'#000000',fontSize:21,fontWeight:'700'},friendInfo:{flex:1,minWidth:0},name:{fontSize:19,fontWeight:'700',color:'#000000'},friendSubtitle:{color:'#6C6C70',fontSize:15,lineHeight:21,marginTop:5},chevron:{color:'#6C6C70',fontSize:26},
+  emptyCard:{padding:20,borderRadius:24,borderWidth:1,borderColor:'#E5E5EA'},emptyTitle:{fontSize:17,fontWeight:'700',color:'#000000'},divider:{height:1,backgroundColor:'#E5E5EA',marginVertical:8},
+  recordCard:{borderWidth: 0,borderColor:'#E5E5EA',borderRadius:24,padding:18,gap:18,backgroundColor:'#FFFFFF'},badge:{backgroundColor:'#E5E5EA',paddingHorizontal:12,paddingVertical:6,borderRadius:18},badgeText:{color:'#6C6C70',fontSize:14},exerciseName:{color:'#000000',fontSize:16,fontWeight:'600'},detailButton:{borderRadius:28,borderWidth:1,borderColor:'#C7C7CC',minHeight:48,alignItems:'center',justifyContent:'center',paddingHorizontal:12},detailText:{color:'#6C6C70',fontSize:16,fontWeight:'600'},
 });

@@ -7,10 +7,11 @@ import { isApiBypassEnabled, isScreenshotMode } from '@/lib/api';
 import { StyleSheet, Text, View } from 'react-native';
 import { Pressable } from '@/components/FeedbackPressable';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { colors } from '@/theme';
 
 const navigationItems = [
   { href: '/training', label: 'トレーニング', icon: { ios: 'dumbbell', android: 'fitness_center', web: 'fitness_center' } },
-  { href: '/food', label: '食事管理', icon: { ios: 'fork.knife', android: 'restaurant', web: 'restaurant' } },
+  { href: '/food', label: '食事', icon: { ios: 'fork.knife', android: 'restaurant', web: 'restaurant' } },
   { href: '/chat', label: 'AI', icon: { ios: 'sparkles', android: 'auto_awesome', web: 'auto_awesome' } },
   { href: '/my-page', label: 'マイページ', icon: { ios: 'person.crop.circle', android: 'account_circle', web: 'account_circle' } },
 ] as const;
@@ -48,7 +49,7 @@ export function BottomNavigation({ onNavigate }: { onNavigate?: (href: string) =
               }}
               style={styles.item}
             >
-              <View style={[styles.icon, active && styles.selectedIcon]}><SymbolView name={item.icon} size={22} tintColor={active ? '#73E7FF' : '#8195A2'} /></View>
+              <View style={styles.icon}><SymbolView name={item.icon} size={24} tintColor={active ? colors.brand : '#8E8E93'} /></View>
               <Text style={[styles.label, active && styles.active]}>
                 {item.label}
               </Text>
@@ -62,17 +63,16 @@ export function BottomNavigation({ onNavigate }: { onNavigate?: (href: string) =
 
 const styles = StyleSheet.create({
   safeArea: {
-    borderTopWidth: 1,
-    borderTopColor: '#142833',
-    backgroundColor: '#081018',
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: 'rgba(60, 60, 67, 0.29)',
+    backgroundColor: 'rgba(249, 249, 249, 0.97)',
   },
-  planBar: { minHeight: 30, paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  planText: { color: '#B2C3CD', fontSize: 11, fontWeight: '600' },
-  planLink: { color: '#73E7FF', fontSize: 11 },
-  navigation: { minHeight: 58, flexDirection: 'row', alignItems: 'stretch' },
-  item: { flex: 1, minWidth: 0, paddingHorizontal: 3, paddingVertical: 5, alignItems: 'center', justifyContent: 'center', gap: 3 },
-  icon: { width: 46, height: 29, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
-  selectedIcon: { backgroundColor: '#123542' },
-  label: { maxWidth: '100%', textAlign: 'center', color: '#72828D', fontSize: 9, fontWeight: '600' },
-  active: { color: '#73E7FF' },
+  planBar: { minHeight: 32, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.separator },
+  planText: { color: colors.secondaryLabel, fontSize: 12, fontWeight: '600' },
+  planLink: { color: colors.brand, fontSize: 12, fontWeight: '600' },
+  navigation: { minHeight: 52, flexDirection: 'row', alignItems: 'stretch' },
+  item: { flex: 1, minWidth: 0, minHeight: 49, paddingHorizontal: 2, paddingTop: 6, paddingBottom: 2, alignItems: 'center', justifyContent: 'flex-start', gap: 2 },
+  icon: { width: 30, height: 26, alignItems: 'center', justifyContent: 'center' },
+  label: { maxWidth: '100%', textAlign: 'center', color: '#8E8E93', fontSize: 10, fontWeight: '600' },
+  active: { color: colors.brand },
 });

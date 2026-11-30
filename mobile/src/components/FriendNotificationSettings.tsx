@@ -20,17 +20,17 @@ export function FriendNotificationSettings({friends}:{friends:{id:string;name:st
   }catch(e){if(mounted.current)setError(e instanceof Error?e.message:'保存できませんでした。');}
   finally{lock.current=false;if(mounted.current)setBusy(false);}
  }
- const text={color:'#F4F6F3',fontSize:14};
+ const text={color:'#000000',fontSize:16};
  // Do not advertise an incomplete production feature; ordinary failures remain visible.
  if(unavailable)return null;
- return <View style={{padding:16,gap:12,borderWidth:1,borderColor:'#203441',borderRadius:16,backgroundColor:'#0C151D'}}>
+ return <View style={{padding:16,gap:12,borderWidth: 0,borderColor:'#E5E5EA',borderRadius:16,backgroundColor:'#FFFFFF'}}>
   <Text style={{...text,fontWeight:'700'}}>友達の記録更新通知</Text>
-  {!state?<><Text style={text}>{error||'通知設定を確認中…'}</Text>{!!error&&<Pressable onPress={()=>void load().catch(e=>setError(e.message))}><Text style={{color:'#73E7FF'}}>再読み込み</Text></Pressable>}</>:<>
+  {!state?<><Text style={text}>{error||'通知設定を確認中…'}</Text>{!!error&&<Pressable onPress={()=>void load().catch(e=>setError(e.message))}><Text style={{color:'#0A7EA4'}}>再読み込み</Text></Pressable>}</>:<>
    <View style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:12}}><Text style={text}>更新通知を受け取る</Text><Switch accessibilityLabel="友達の更新通知を受け取る" disabled={busy} value={state.enabled} onValueChange={value=>void change(value)}/></View>
-   <Text style={{color:'#99AAB4',fontSize:12}}>下で選んだ友達だけ通知します。同じ友達からは1日1回まで。相手の記録共有がOFFの場合は通知しません。</Text>
+   <Text style={{color:'#6C6C70',fontSize:14}}>下で選んだ友達だけ通知します。同じ友達からは1日1回まで。相手の記録共有がOFFの場合は通知しません。</Text>
    {friends.map(friend=><View key={friend.id} style={{flexDirection:'row',alignItems:'center',justifyContent:'space-between',gap:12}}><Text style={{...text,flex:1}}>{friend.name}</Text><Switch accessibilityLabel={`${friend.name}の記録更新通知`} disabled={busy} value={state.friends.includes(friend.id)} onValueChange={value=>void change(value,friend.id)}/></View>)}
    {!friends.length&&<Text style={text}>承認済みの友達が増えると選べます。</Text>}
-   {!!error&&<Text accessibilityRole="alert" style={{color:'#FF9595'}}>{error}</Text>}
+   {!!error&&<Text accessibilityRole="alert" style={{color:'#D70015'}}>{error}</Text>}
   </>}
  </View>;
 }

@@ -35,16 +35,16 @@ export function LegalDocumentScreen({ title, sections }: { title: string; sectio
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#050A0F' },
+  screen: { flex: 1, backgroundColor: '#F2F2F7' },
   content: { padding: 22, paddingBottom: 44 },
-  eyebrow: { marginTop: 12, color: '#73E7FF', fontSize: 9, fontWeight: '700', letterSpacing: 1.5 },
-  title: { marginTop: 8, color: '#F4F6F3', fontSize: 29, fontWeight: '700' },
-  updated: { marginTop: 9, color: '#72828D', fontSize: 10 },
-  notice: { marginTop: 20, padding: 14, borderWidth: 1, borderColor: '#735E24', borderRadius: 13, backgroundColor: '#1B180D' },
-  noticeText: { color: '#F4D676', fontSize: 11, lineHeight: 18 },
+  eyebrow: { marginTop: 12, color: '#0A7EA4', fontSize: 11, fontWeight: '700', letterSpacing: 1.5 },
+  title: { marginTop: 8, color: '#000000', fontSize: 29, fontWeight: '700' },
+  updated: { marginTop: 9, color: '#6C6C70', fontSize: 12 },
+  notice: { marginTop: 20, padding: 14, borderWidth: 1, borderColor: '#F0D9A0', borderRadius: 13, backgroundColor: '#FFFFFF' },
+  noticeText: { color: '#9A6700', fontSize: 13, lineHeight: 18 },
   section: { marginTop: 24 },
-  sectionTitle: { color: '#EAF8FC', fontSize: 16, fontWeight: '700' },
-  paragraph: { marginTop: 9, color: '#A7B5BD', fontSize: 12, lineHeight: 21 },
-  backButton: { minHeight: 52, alignItems: 'center', justifyContent: 'center', marginTop: 30, borderWidth: 1, borderColor: '#00D4FF', borderRadius: 14 },
-  backText: { color: '#73E7FF', fontSize: 13, fontWeight: '700' },
+  sectionTitle: { color: '#000000', fontSize: 16, fontWeight: '700' },
+  paragraph: { marginTop: 9, color: '#6C6C70', fontSize: 14, lineHeight: 21 },
+  backButton: { minHeight: 52, alignItems: 'center', justifyContent: 'center', marginTop: 30, borderWidth: 1, borderColor: '#0A7EA4', borderRadius: 14 },
+  backText: { color: '#0A7EA4', fontSize: 15, fontWeight: '700' },
 });

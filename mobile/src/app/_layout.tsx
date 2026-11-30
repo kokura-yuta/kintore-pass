@@ -1,6 +1,6 @@
 import { ClerkProvider, useAuth } from '@clerk/expo';
 import { tokenCache } from '@clerk/expo/token-cache';
-import { DarkTheme, Stack, ThemeProvider } from 'expo-router';
+import { DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { initialWindowMetrics, SafeAreaProvider } from 'react-native-safe-area-context';
@@ -22,15 +22,15 @@ const publishableKey = process.env.EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY;
 SplashScreen.setOptions({ fade: false, duration: 0 });
 
 const musclePasTheme = {
-  ...DarkTheme,
+  ...DefaultTheme,
   colors: {
-    ...DarkTheme.colors,
-    primary: '#00D4FF',
-    background: '#050A0F',
-    card: '#0C151D',
-    text: '#F4F6F3',
-    border: '#203441',
-    notification: '#00D4FF',
+    ...DefaultTheme.colors,
+    primary: '#0A7EA4',
+    background: '#F2F2F7',
+    card: '#FFFFFF',
+    text: '#000000',
+    border: '#E5E5EA',
+    notification: '#0A7EA4',
   },
 };
 
@@ -38,7 +38,7 @@ export default function RootLayout() {
   if (!publishableKey) {
     return (
       <SafeAreaProvider initialMetrics={initialWindowMetrics}>
-        <StatusBar style="light" />
+        <StatusBar style="dark" />
         <ConfigurationRequiredScreen />
       </SafeAreaProvider>
     );
@@ -49,7 +49,7 @@ export default function RootLayout() {
       __experimental_disableNativeClientSync={__DEV__ && process.env.EXPO_PUBLIC_SCREENSHOT_MODE === 'true'}>
       <SafeAreaProvider initialMetrics={initialWindowMetrics}>
         <ThemeProvider value={musclePasTheme}>
-          <StatusBar style="light" />
+          <StatusBar style="dark" />
           <UserScopedApp />
         </ThemeProvider>
       </SafeAreaProvider>
@@ -70,7 +70,7 @@ function UserDataProviders() {
           <WeightHistoryProvider>
             <ChatHistoryProvider>
               <FriendNotificationCoordinator />
-              <Stack screenOptions={{ headerShown: false, animation: 'none', gestureEnabled: false, contentStyle: { backgroundColor: '#050A0F' } }}>
+              <Stack screenOptions={{ headerShown: false, animation: 'none', gestureEnabled: false, contentStyle: { backgroundColor: '#F2F2F7' } }}>
                 <Stack.Screen name="index" options={{ animation: 'none' }} />
                 <Stack.Screen name="auth-gate" options={{ animation: 'none' }} />
                 <Stack.Screen name="bootstrap" options={{ animation: 'none' }} />

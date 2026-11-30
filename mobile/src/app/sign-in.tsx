@@ -319,7 +319,7 @@ export default function SignInScreen() {
                   onPress={() => signInWithSocial('apple')}
                   style={[styles.socialButton, styles.appleButton, (!isReady || isSubmitting) && styles.disabledButton]}
                 >
-                  {socialProvider === 'apple' ? <ActivityIndicator color="#050A0F" /> : <Text style={styles.appleButtonText}>Appleで続ける</Text>}
+                  {socialProvider === 'apple' ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.appleButtonText}>Appleで続ける</Text>}
                 </Pressable>
                 <Pressable
                   accessibilityRole="button"
@@ -329,7 +329,7 @@ export default function SignInScreen() {
                   onPress={() => signInWithSocial('google')}
                   style={[styles.socialButton, styles.googleButton, (!isReady || isSubmitting) && styles.disabledButton]}
                 >
-                  {socialProvider === 'google' ? <ActivityIndicator color="#F4F6F3" /> : <Text style={styles.googleButtonText}>Googleで続ける</Text>}
+                  {socialProvider === 'google' ? <ActivityIndicator color="#000000" /> : <Text style={styles.googleButtonText}>Googleで続ける</Text>}
                 </Pressable>
                 <View style={styles.dividerRow}>
                   <View style={styles.dividerLine} />
@@ -350,7 +350,7 @@ export default function SignInScreen() {
                 onChangeText={setEmail}
                 onSubmitEditing={loginMethod === 'password' ? submitPassword : sendCode}
                 placeholder="example@email.com"
-                placeholderTextColor="#657681"
+                placeholderTextColor="#6C6C70"
                 returnKeyType="send"
                 style={styles.input}
                 value={email}
@@ -366,7 +366,7 @@ export default function SignInScreen() {
                 onChangeText={(value) => setCode(value.replace(/\D/g, ''))}
                 onSubmitEditing={verifyCode}
                 placeholder="000000"
-                placeholderTextColor="#657681"
+                placeholderTextColor="#6C6C70"
                 style={[styles.input, styles.codeInput]}
                 textContentType="oneTimeCode"
                 value={code}
@@ -385,7 +385,7 @@ export default function SignInScreen() {
                 onChangeText={setPassword}
                 onSubmitEditing={submitPassword}
                 placeholder="パスワード"
-                placeholderTextColor="#657681"
+                placeholderTextColor="#6C6C70"
                 style={[styles.input, { marginTop: 12 }]}
                 value={password}
               />
@@ -414,7 +414,7 @@ export default function SignInScreen() {
               ]}
             >
               {isSubmitting ? (
-                <ActivityIndicator color="#050A0F" />
+                <ActivityIndicator color="#FFFFFF" />
               ) : (
                 <Text style={styles.primaryButtonText}>
                   {step === 'email' && loginMethod === 'code' ? '認証コードを送る' : 'ログインする'}
@@ -466,34 +466,34 @@ export default function SignInScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#050A0F' },
+  screen: { flex: 1, backgroundColor: '#F2F2F7' },
   safeArea: { flex: 1 },
   content: { flex: 1, justifyContent: 'center', paddingHorizontal: 24 },
   scrollContent: { flexGrow: 1, justifyContent: 'center', paddingVertical: 24 },
-  eyebrow: { color: '#73E7FF', fontSize: 11, fontWeight: '600', letterSpacing: 1.8 },
-  title: { marginTop: 10, color: '#F4F6F3', fontSize: 38, fontWeight: '700' },
-  description: { marginTop: 12, color: '#AAB7BF', fontSize: 14, lineHeight: 22 },
+  eyebrow: { color: '#0A7EA4', fontSize: 13, fontWeight: '600', letterSpacing: 1.8 },
+  title: { marginTop: 10, color: '#000000', fontSize: 38, fontWeight: '700' },
+  description: { marginTop: 12, color: '#6C6C70', fontSize: 16, lineHeight: 22 },
   form: { marginTop: 30 },
   input: {
     minHeight: 56,
     paddingHorizontal: 16,
-    borderWidth: 1,
-    borderColor: '#294653',
+    borderWidth: 0,
+    borderColor: '#E5E5EA',
     borderRadius: 14,
-    backgroundColor: '#0C151D',
-    color: '#F4F6F3',
+    backgroundColor: '#FFFFFF',
+    color: '#000000',
     fontSize: 16,
   },
   socialButton: { minHeight: 52, paddingHorizontal: 12, paddingVertical: 12, alignItems: 'center', justifyContent: 'center', marginBottom: 10, borderRadius: 14 },
-  appleButton: { backgroundColor: '#F4F6F3' },
-  appleButtonText: { textAlign: 'center', color: '#050A0F', fontSize: 14, fontWeight: '700' },
-  googleButton: { borderWidth: 1, borderColor: '#294653', backgroundColor: '#0C151D' },
-  googleButtonText: { textAlign: 'center', color: '#F4F6F3', fontSize: 14, fontWeight: '700' },
+  appleButton: { backgroundColor: '#000000' },
+  appleButtonText: { textAlign: 'center', color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
+  googleButton: { borderWidth: 0, borderColor: '#E5E5EA', backgroundColor: '#FFFFFF' },
+  googleButtonText: { textAlign: 'center', color: '#000000', fontSize: 16, fontWeight: '700' },
   dividerRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginVertical: 10 },
-  dividerLine: { flex: 1, height: 1, backgroundColor: '#203441' },
-  dividerText: { color: '#657681', fontSize: 10 },
+  dividerLine: { flex: 1, height: 1, backgroundColor: '#E5E5EA' },
+  dividerText: { color: '#6C6C70', fontSize: 12 },
   codeInput: { fontSize: 25, fontWeight: '600', letterSpacing: 8, textAlign: 'center' },
-  error: { marginTop: 12, color: '#FF7676', fontSize: 13, lineHeight: 19 },
+  error: { marginTop: 12, color: '#D70015', fontSize: 15, lineHeight: 19 },
   captcha: { minHeight: 1, marginTop: 8 },
   primaryButton: {
     paddingHorizontal: 12,
@@ -503,14 +503,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginTop: 16,
     borderRadius: 14,
-    backgroundColor: '#00D4FF',
+    backgroundColor: '#0A7EA4',
   },
   disabledButton: { opacity: 0.45 },
   pressedButton: { opacity: 0.8 },
-  primaryButtonText: { textAlign: 'center', color: '#050A0F', fontSize: 15, fontWeight: '700' },
+  primaryButtonText: { textAlign: 'center', color: '#FFFFFF', fontSize: 15, fontWeight: '700' },
   textButton: { minHeight: 48, alignItems: 'center', paddingVertical: 16 },
-  textButtonLabel: { textAlign: 'center', color: '#73E7FF', fontSize: 14, fontWeight: '700' },
+  textButtonLabel: { textAlign: 'center', color: '#0A7EA4', fontSize: 16, fontWeight: '700' },
   codeActions: { marginTop: 2 },
-  disabledText: { color: '#657681' },
-  note: { marginTop: 24, color: '#657681', fontSize: 12, lineHeight: 18, textAlign: 'center' },
+  disabledText: { color: '#6C6C70' },
+  note: { marginTop: 24, color: '#6C6C70', fontSize: 14, lineHeight: 18, textAlign: 'center' },
 });

@@ -296,14 +296,8 @@ function TrainingContent() {
         <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : Platform.OS === 'android' ? 'height' : undefined} keyboardVerticalOffset={Platform.OS === 'ios' ? 8 : 0} style={styles.safeArea}>
         <ScrollView pointerEvents={isSaving || restored.failed ? 'none' : 'auto'} ref={scrollRef} automaticallyAdjustKeyboardInsets contentContainerStyle={styles.content} keyboardDismissMode="interactive" keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
           <View style={styles.header}>
-            <View>
-              <Text style={styles.eyebrow}>TRAINING LOG</Text>
-              <Text style={styles.title}>{editingRecord ? '記録を編集' : 'トレーニング記録'}</Text>
-            </View>
-            <View style={styles.dateBadge}>
-              <Text style={styles.dateLabel}>DATE</Text>
-              <Text style={styles.dateValue}>{trainingDate}</Text>
-            </View>
+            <Text style={styles.eyebrow}>{trainingDate}</Text>
+            <Text style={styles.title}>{editingRecord ? '記録を編集' : 'トレーニング'}</Text>
           </View>
           <Text style={styles.lead}>今日取り組んだ種目を記録します。種目以外の項目は空欄でも保存できます。</Text>
           {draftError ? <Text accessibilityLiveRegion="polite" style={styles.lead}>{draftError}</Text> : storageKey && hasDraft ? <Text style={styles.lead}>端末に下書き保存済み・履歴への保存はまだです</Text> : null}
@@ -351,7 +345,7 @@ function TrainingContent() {
                 keyboardType="number-pad"
                 onChangeText={(text) => setTrainingMinutes(text.replace(/\D/g, ''))}
                 placeholder="60"
-                placeholderTextColor="#556772"
+                placeholderTextColor="#8E8E93"
                 style={styles.timeInput}
                 value={trainingMinutes}
               />
@@ -374,7 +368,7 @@ function TrainingContent() {
               maxLength={500}
               onChangeText={setMemo}
               placeholder="フォーム、疲労、気づいたことなど"
-              placeholderTextColor="#556772"
+              placeholderTextColor="#8E8E93"
               style={styles.memoInput}
               textAlignVertical="top"
               value={memo}
@@ -385,7 +379,7 @@ function TrainingContent() {
           {successMessage ? <Text style={styles.success}>{successMessage}</Text> : null}
 
           {exercises.length > 0 ? <Pressable accessibilityLabel="トレーニング記録を保存" accessibilityState={{ disabled: isSaving, busy: isSaving }} disabled={isSaving} onPress={saveRecord} style={[styles.saveButton, isSaving && styles.disabledButton]}>
-            {isSaving ? <ActivityIndicator color="#050A0F" /> : <Text style={styles.saveButtonText}>{editingRecord ? '変更を保存' : '記録を保存'}</Text>}
+            {isSaving ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.saveButtonText}>{editingRecord ? '変更を保存' : '記録を保存'}</Text>}
           </Pressable> : null}
           <Text style={styles.previewNote}>保存した記録は履歴とカレンダーへ反映されます。</Text>
         </ScrollView>
@@ -403,41 +397,38 @@ function TrainingContent() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#050A0F' },
+  screen: { flex: 1, backgroundColor: '#F2F2F7' },
   safeArea: { flex: 1 },
-  content: { paddingHorizontal: 18, paddingTop: 17, paddingBottom: 28 },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  eyebrow: { color: '#73E7FF', fontSize: 9, fontWeight: '700', letterSpacing: 1.5 },
-  title: { marginTop: 5, color: '#F4F6F3', fontSize: 27, fontWeight: '700' },
-  dateBadge: { paddingHorizontal: 12, paddingVertical: 9, borderWidth: 1, borderColor: '#203441', borderRadius: 13, backgroundColor: '#0C151D' },
-  dateLabel: { color: '#657681', fontSize: 7, fontWeight: '700', letterSpacing: 1.1 },
-  dateValue: { marginTop: 3, color: '#DDE1DD', fontSize: 10, fontWeight: '600' },
-  lead: { marginTop: 11, color: '#8798A3', fontSize: 12, lineHeight: 19 },
+  content: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 28 },
+  header: { paddingTop: 6 },
+  eyebrow: { color: '#6C6C70', fontSize: 13, fontWeight: '700' },
+  title: { marginTop: 2, color: '#000000', fontSize: 32, lineHeight: 40, fontWeight: '800' },
+  lead: { marginTop: 8, color: '#6C6C70', fontSize: 15, lineHeight: 21 },
   sectionHeading: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 24, marginBottom: 11 },
-  sectionTitle: { color: '#F4F6F3', fontSize: 15, fontWeight: '700' },
-  exerciseCount: { color: '#73E7FF', fontSize: 11, fontWeight: '700' },
-  addButton: { minHeight: 53, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderWidth: 1, borderColor: '#00D4FF', borderRadius: 15 },
-  addButtonIcon: { color: '#73E7FF', fontSize: 19, fontWeight: '700' },
-  addButtonText: { color: '#73E7FF', fontSize: 13, fontWeight: '700' },
-  detailsCard: { marginTop: 16, padding: 16, borderWidth: 1, borderColor: '#203441', borderRadius: 17, backgroundColor: '#0C151D' },
-  cardTitle: { color: '#F4F6F3', fontSize: 16, fontWeight: '700' },
-  fieldLabel: { marginTop: 19, marginBottom: 8, color: '#AAB7BF', fontSize: 11, fontWeight: '600' },
-  timeInputWrap: { minHeight: 50, flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: '#294653', borderRadius: 12, backgroundColor: '#050A0F' },
-  timeInput: { flex: 1, paddingHorizontal: 13, color: '#F4F6F3', fontSize: 15, fontWeight: '600' },
-  timeUnit: { paddingRight: 13, color: '#72828D', fontSize: 11 },
-  conditionLabel: { marginTop: 20, color: '#AAB7BF', fontSize: 11, fontWeight: '600' },
-  conditionValue: { color: '#73E7FF' },
+  sectionTitle: { color: '#000000', fontSize: 20, fontWeight: '800' },
+  exerciseCount: { color: '#0A7EA4', fontSize: 13, fontWeight: '700' },
+  addButton: { minHeight: 50, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, borderRadius: 12, backgroundColor: '#E4F2F7' },
+  addButtonIcon: { color: '#0A7EA4', fontSize: 19, fontWeight: '700' },
+  addButtonText: { color: '#0A7EA4', fontSize: 15, fontWeight: '700' },
+  detailsCard: { marginTop: 16, padding: 16, borderWidth: 0, borderColor: '#E5E5EA', borderRadius: 14, backgroundColor: '#FFFFFF' },
+  cardTitle: { color: '#000000', fontSize: 17, fontWeight: '700' },
+  fieldLabel: { marginTop: 19, marginBottom: 8, color: '#6C6C70', fontSize: 13, fontWeight: '600' },
+  timeInputWrap: { minHeight: 50, flexDirection: 'row', alignItems: 'center', borderWidth: 0, borderColor: '#E5E5EA', borderRadius: 12, backgroundColor: '#F2F2F7' },
+  timeInput: { flex: 1, paddingHorizontal: 13, color: '#000000', fontSize: 15, fontWeight: '600' },
+  timeUnit: { paddingRight: 13, color: '#6C6C70', fontSize: 13 },
+  conditionLabel: { marginTop: 20, color: '#6C6C70', fontSize: 13, fontWeight: '600' },
+  conditionValue: { color: '#0A7EA4' },
   ratingRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 7, marginTop: 10 },
-  ratingButton: { width: 35, height: 35, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: '#294653', borderRadius: 10, backgroundColor: '#050A0F' },
-  selectedRating: { borderColor: '#00D4FF', backgroundColor: '#00D4FF' },
-  ratingText: { color: '#8798A3', fontSize: 11, fontWeight: '700' },
-  selectedRatingText: { color: '#050A0F' },
-  optionalText: { color: '#657681', fontSize: 9 },
-  memoInput: { minHeight: 100, padding: 13, borderWidth: 1, borderColor: '#294653', borderRadius: 12, backgroundColor: '#050A0F', color: '#F4F6F3', fontSize: 13, lineHeight: 20 },
-  error: { marginTop: 13, color: '#FF7676', fontSize: 12, lineHeight: 18 },
-  success: { marginTop: 13, color: '#73E7FF', fontSize: 12, lineHeight: 18 },
-  saveButton: { minHeight: 55, alignItems: 'center', justifyContent: 'center', marginTop: 16, borderRadius: 15, backgroundColor: '#00D4FF' },
+  ratingButton: { width: 35, height: 35, alignItems: 'center', justifyContent: 'center', borderWidth: 0, borderColor: '#E5E5EA', borderRadius: 10, backgroundColor: '#F2F2F7' },
+  selectedRating: { borderColor: '#0A7EA4', backgroundColor: '#0A7EA4' },
+  ratingText: { color: '#6C6C70', fontSize: 13, fontWeight: '700' },
+  selectedRatingText: { color: '#FFFFFF' },
+  optionalText: { color: '#6C6C70', fontSize: 11 },
+  memoInput: { minHeight: 100, padding: 13, borderWidth: 0, borderColor: '#E5E5EA', borderRadius: 12, backgroundColor: '#F2F2F7', color: '#000000', fontSize: 15, lineHeight: 20 },
+  error: { marginTop: 13, color: '#D70015', fontSize: 14, lineHeight: 18 },
+  success: { marginTop: 13, color: '#0A7EA4', fontSize: 14, lineHeight: 18 },
+  saveButton: { minHeight: 52, alignItems: 'center', justifyContent: 'center', marginTop: 16, borderRadius: 12, backgroundColor: '#0A7EA4' },
   disabledButton: { opacity: 0.5 },
-  saveButtonText: { color: '#050A0F', fontSize: 15, fontWeight: '700' },
-  previewNote: { marginTop: 12, color: '#556772', fontSize: 9, lineHeight: 15, textAlign: 'center' },
+  saveButtonText: { color: '#FFFFFF', fontSize: 17, fontWeight: '700' },
+  previewNote: { marginTop: 12, color: '#6C6C70', fontSize: 11, lineHeight: 15, textAlign: 'center' },
 });

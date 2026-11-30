@@ -109,7 +109,7 @@ export default function SubscriptionScreen() {
             <Text style={styles.preparationText}>料金は0円。7日後は自動で無料プランへ戻ります。下の月額契約とは別で、購入しない限り課金されません。</Text>
             <Text style={styles.remainingText}>残り {subscription.trial.remainingSlots}枠</Text>
             <Pressable accessibilityRole="button" disabled={isUpdatingTrial} onPress={() => { void chooseTrial('start'); }} style={styles.trialButton}>
-              {isUpdatingTrial ? <ActivityIndicator color="#050A0F" /> : <Text style={styles.trialButtonText}>7日間無料でPremiumを試す</Text>}
+              {isUpdatingTrial ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.trialButtonText}>7日間無料でPremiumを試す</Text>}
             </Pressable>
             <Pressable accessibilityRole="button" disabled={isUpdatingTrial} onPress={() => { void chooseTrial('skip'); }} style={styles.freeButton}>
               <Text style={styles.backText}>無料プランで始める</Text>
@@ -128,7 +128,7 @@ export default function SubscriptionScreen() {
             <Text style={styles.preparationTitle}>無料プランで続ける</Text>
             <Text style={styles.preparationText}>無料体験を開始せず、記録機能を無料で使い始めます。</Text>
             <Pressable accessibilityRole="button" disabled={isUpdatingTrial} onPress={() => { void chooseTrial('skip'); }} style={styles.freeButton}>
-              {isUpdatingTrial ? <ActivityIndicator color="#73E7FF" /> : <Text style={styles.backText}>無料プランで始める</Text>}
+              {isUpdatingTrial ? <ActivityIndicator color="#0A7EA4" /> : <Text style={styles.backText}>無料プランで始める</Text>}
             </Pressable>
           </View>
         ) : null}
@@ -147,7 +147,7 @@ export default function SubscriptionScreen() {
         ) : !appleProductId ? (
           <View style={styles.preparationCard}><Text style={styles.preparationTitle}>App Storeの商品設定待ちです</Text><Text style={styles.preparationText}>商品IDを設定すると、この画面から購入・復元できるようになります。</Text></View>
         ) : (
-          <View style={styles.preparationCard}><ActivityIndicator color="#00D4FF" /><Text style={styles.preparationText}>プラン情報を確認しています。</Text></View>
+          <View style={styles.preparationCard}><ActivityIndicator color="#0A7EA4" /><Text style={styles.preparationText}>プラン情報を確認しています。</Text></View>
         )}
 
         <View style={styles.legalRow}>
@@ -165,31 +165,31 @@ export default function SubscriptionScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#050A0F' },
+  screen: { flex: 1, backgroundColor: '#F2F2F7' },
   content: { flexGrow: 1, padding: 22, paddingBottom: 40 },
-  eyebrow: { marginTop: 18, color: '#73E7FF', fontSize: 10, fontWeight: '700', letterSpacing: 1.8 },
-  title: { marginTop: 10, color: '#F4F6F3', fontSize: 29, fontWeight: '700' },
-  price: { marginTop: 18, color: '#00D4FF', fontSize: 26, fontWeight: '800' },
-  description: { marginTop: 12, color: '#A7B5BD', fontSize: 13, lineHeight: 22 },
-  renewalNote: { marginTop: 8, color: '#80929C', fontSize: 10, lineHeight: 17 },
-  trialCapacity: { marginTop: 10, color: '#FFD46B', fontSize: 11, fontWeight: '800' },
-  card: { marginTop: 24, padding: 19, gap: 13, borderWidth: 1, borderColor: '#1E6076', borderRadius: 18, backgroundColor: '#081821' },
-  item: { color: '#E9F1F4', fontSize: 13, lineHeight: 21 },
-  note: { marginTop: 4, color: '#80929C', fontSize: 10, lineHeight: 17 },
-  preparationCard: { marginTop: 16, padding: 17, borderWidth: 1, borderColor: '#294653', borderRadius: 15, backgroundColor: '#0A1219' },
-  preparationTitle: { color: '#F4F6F3', fontSize: 14, fontWeight: '700' },
-  preparationText: { marginTop: 8, color: '#80929C', fontSize: 11, lineHeight: 18 },
-  activeCard: { marginTop: 16, padding: 17, borderWidth: 1, borderColor: '#00D4FF', borderRadius: 15, backgroundColor: '#081821' },
-  activeTitle: { color: '#73E7FF', fontSize: 15, fontWeight: '800' },
-  choiceCard: { marginTop: 16, padding: 17, borderWidth: 1, borderColor: '#00D4FF', borderRadius: 15, backgroundColor: '#081821' },
-  trialButton: { minHeight: 52, alignItems: 'center', justifyContent: 'center', marginTop: 16, borderRadius: 14, backgroundColor: '#00D4FF' },
-  trialButtonText: { color: '#050A0F', fontSize: 13, fontWeight: '800' },
-  remainingText: { marginTop: 8, color: '#FFD46B', fontSize: 12, fontWeight: '800' },
-  freeButton: { minHeight: 48, alignItems: 'center', justifyContent: 'center', marginTop: 10, borderWidth: 1, borderColor: '#00D4FF', borderRadius: 14 },
-  retryButton: { minHeight: 44, alignItems: 'center', justifyContent: 'center', marginTop: 12, borderWidth: 1, borderColor: '#00D4FF', borderRadius: 12 },
+  eyebrow: { marginTop: 18, color: '#0A7EA4', fontSize: 12, fontWeight: '700', letterSpacing: 1.8 },
+  title: { marginTop: 10, color: '#000000', fontSize: 29, fontWeight: '700' },
+  price: { marginTop: 18, color: '#0A7EA4', fontSize: 26, fontWeight: '800' },
+  description: { marginTop: 12, color: '#6C6C70', fontSize: 15, lineHeight: 22 },
+  renewalNote: { marginTop: 8, color: '#6C6C70', fontSize: 12, lineHeight: 17 },
+  trialCapacity: { marginTop: 10, color: '#9A6700', fontSize: 13, fontWeight: '800' },
+  card: { marginTop: 24, padding: 19, gap: 13, borderWidth: 1, borderColor: '#A9D6E5', borderRadius: 18, backgroundColor: '#FFFFFF' },
+  item: { color: '#000000', fontSize: 15, lineHeight: 21 },
+  note: { marginTop: 4, color: '#6C6C70', fontSize: 12, lineHeight: 17 },
+  preparationCard: { marginTop: 16, padding: 17, borderWidth: 0, borderColor: '#E5E5EA', borderRadius: 15, backgroundColor: '#FFFFFF' },
+  preparationTitle: { color: '#000000', fontSize: 16, fontWeight: '700' },
+  preparationText: { marginTop: 8, color: '#6C6C70', fontSize: 13, lineHeight: 18 },
+  activeCard: { marginTop: 16, padding: 17, borderWidth: 1, borderColor: '#0A7EA4', borderRadius: 15, backgroundColor: '#FFFFFF' },
+  activeTitle: { color: '#0A7EA4', fontSize: 15, fontWeight: '800' },
+  choiceCard: { marginTop: 16, padding: 17, borderWidth: 1, borderColor: '#0A7EA4', borderRadius: 15, backgroundColor: '#FFFFFF' },
+  trialButton: { minHeight: 52, alignItems: 'center', justifyContent: 'center', marginTop: 16, borderRadius: 14, backgroundColor: '#0A7EA4' },
+  trialButtonText: { color: '#FFFFFF', fontSize: 15, fontWeight: '800' },
+  remainingText: { marginTop: 8, color: '#9A6700', fontSize: 14, fontWeight: '800' },
+  freeButton: { minHeight: 48, alignItems: 'center', justifyContent: 'center', marginTop: 10, borderWidth: 1, borderColor: '#0A7EA4', borderRadius: 14 },
+  retryButton: { minHeight: 44, alignItems: 'center', justifyContent: 'center', marginTop: 12, borderWidth: 1, borderColor: '#0A7EA4', borderRadius: 12 },
   legalRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', marginTop: 20 },
-  legalText: { color: '#73E7FF', fontSize: 11, textDecorationLine: 'underline' },
-  legalSeparator: { color: '#657681', fontSize: 11 },
-  backButton: { minHeight: 52, alignItems: 'center', justifyContent: 'center', marginTop: 24, borderWidth: 1, borderColor: '#00D4FF', borderRadius: 14 },
-  backText: { color: '#73E7FF', fontSize: 13, fontWeight: '700' },
+  legalText: { color: '#0A7EA4', fontSize: 13, textDecorationLine: 'underline' },
+  legalSeparator: { color: '#6C6C70', fontSize: 13 },
+  backButton: { minHeight: 52, alignItems: 'center', justifyContent: 'center', marginTop: 24, borderWidth: 1, borderColor: '#0A7EA4', borderRadius: 14 },
+  backText: { color: '#0A7EA4', fontSize: 15, fontWeight: '700' },
 });

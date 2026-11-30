@@ -297,13 +297,12 @@ export default function MyPageScreen() {
       <SafeAreaView edges={['top']} style={styles.safeArea}>
         <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.safeArea}>
           <ScrollView automaticallyAdjustKeyboardInsets contentContainerStyle={styles.content} keyboardDismissMode="interactive" keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-            <Text style={styles.eyebrow}>MY PAGE</Text>
             <Text style={styles.title}>マイページ</Text>
             <Text style={styles.account}>{user?.primaryEmailAddress?.emailAddress ?? 'ログイン中のユーザー'}</Text>
 
             {isLoadingProfile ? (
               <View style={styles.loadingRow}>
-                <ActivityIndicator color="#73E7FF" />
+                <ActivityIndicator color="#0A7EA4" />
                 <Text style={styles.loadingText}>保存済みプロフィールを読み込み中</Text>
               </View>
             ) : null}
@@ -386,12 +385,12 @@ export default function MyPageScreen() {
             {savedMessage ? <Text style={styles.success}>{savedMessage}</Text> : null}
             {profileError ? <Text style={styles.accountError}>{profileError}</Text> : null}
             <Pressable disabled={isSaving || isLoadingProfile} onPress={saveProfile} style={[styles.saveButton, (isSaving || isLoadingProfile) && styles.disabledButton]}>
-              {isSaving ? <ActivityIndicator color="#050A0F" /> : <Text style={styles.saveText}>プロフィールを保存</Text>}
+              {isSaving ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.saveText}>プロフィールを保存</Text>}
             </Pressable>
             <Text style={styles.previewNote}>{isApiBypassEnabled ? '開発用モードでは画面内へ一時保存します。' : '入力内容は本人のプロフィールとしてNeonへ保存されます。'}</Text>
             {accountError ? <Text style={styles.accountError}>{accountError}</Text> : null}
             <Pressable disabled={isSigningOut} onPress={confirmSignOut} style={[styles.signOutButton, isSigningOut && styles.disabledButton]}>
-              {isSigningOut ? <ActivityIndicator color="#FF8D98" /> : <Text style={styles.signOutText}>ログアウト</Text>}
+              {isSigningOut ? <ActivityIndicator color="#D70015" /> : <Text style={styles.signOutText}>ログアウト</Text>}
             </Pressable>
 
             <View style={styles.legalRow}>
@@ -412,7 +411,7 @@ export default function MyPageScreen() {
                   setAccountError('');
                 }}
                 placeholder="DELETE"
-                placeholderTextColor="#6D5558"
+                placeholderTextColor="#8E8E93"
                 style={styles.deleteConfirmationInput}
                 value={deleteConfirmation}
               />
@@ -423,7 +422,7 @@ export default function MyPageScreen() {
                 onPress={confirmAccountDeletion}
                 style={[styles.deleteAccountButton, (deleteConfirmation !== 'DELETE' || isDeletingAccount) && styles.disabledButton]}
               >
-                {isDeletingAccount ? <ActivityIndicator color="#FF8D98" /> : <Text style={styles.deleteAccountButtonText}>アカウントを削除</Text>}
+                {isDeletingAccount ? <ActivityIndicator color="#D70015" /> : <Text style={styles.deleteAccountButtonText}>アカウントを削除</Text>}
               </Pressable>
             </View>
           </ScrollView>
@@ -446,55 +445,55 @@ function OptionChip({ label, onPress, selected }: { label: string; onPress: () =
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#050A0F' },
+  screen: { flex: 1, backgroundColor: '#F2F2F7' },
   safeArea: { flex: 1 },
   content: { paddingHorizontal: 18, paddingTop: 17, paddingBottom: 30 },
-  eyebrow: { color: '#73E7FF', fontSize: 9, fontWeight: '700', letterSpacing: 1.5 },
-  title: { marginTop: 5, color: '#F4F6F3', fontSize: 29, fontWeight: '700' },
-  account: { marginTop: 6, color: '#72828D', fontSize: 11 },
+  eyebrow: { color: '#6C6C70', fontSize: 13, fontWeight: '700' },
+  title: { marginTop: 6, color: '#000000', fontSize: 32, lineHeight: 40, fontWeight: '800' },
+  account: { marginTop: 6, color: '#6C6C70', fontSize: 13 },
   loadingRow: { flexDirection: 'row', alignItems: 'center', gap: 9, marginTop: 14 },
-  loadingText: { color: '#99AAB4', fontSize: 11 },
+  loadingText: { color: '#6C6C70', fontSize: 13 },
   shortcutRow: { flexDirection: 'row', gap: 8, marginTop: 20 },
-  shortcutCard: { flex: 1, minHeight: 72, padding: 11, borderWidth: 1, borderColor: '#203441', borderRadius: 14, backgroundColor: '#0C151D' },
+  shortcutCard: { flex: 1, minHeight: 72, padding: 11, borderWidth: 0, borderColor: '#E5E5EA', borderRadius: 14, backgroundColor: '#FFFFFF' },
   fullWidthShortcut: { flex: 0, marginTop: 13 },
-  shortcutLabel: { color: '#E8EBE8', fontSize: 11, fontWeight: '700' },
-  shortcutValue: { marginTop: 9, color: '#657681', fontSize: 8, fontWeight: '600' },
-  activeShortcut: { color: '#73E7FF' },
-  adminButton: { minHeight: 70, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 13, paddingHorizontal: 16, borderWidth: 1, borderColor: '#176A88', borderRadius: 16, backgroundColor: '#0B1B25' },
-  adminEyebrow: { color: '#73E7FF', fontSize: 8, fontWeight: '800', letterSpacing: 1.4 },
-  adminTitle: { marginTop: 5, color: '#F4F6F3', fontSize: 14, fontWeight: '800' },
-  adminArrow: { color: '#73E7FF', fontSize: 28, fontWeight: '300' },
-  card: { marginTop: 13, padding: 16, borderWidth: 1, borderColor: '#203441', borderRadius: 17, backgroundColor: '#0C151D' },
+  shortcutLabel: { color: '#000000', fontSize: 13, fontWeight: '700' },
+  shortcutValue: { marginTop: 9, color: '#6C6C70', fontSize: 11, fontWeight: '600' },
+  activeShortcut: { color: '#0A7EA4' },
+  adminButton: { minHeight: 70, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 13, paddingHorizontal: 16, borderWidth: 1, borderColor: '#A9D6E5', borderRadius: 16, backgroundColor: '#FFFFFF' },
+  adminEyebrow: { color: '#0A7EA4', fontSize: 11, fontWeight: '800', letterSpacing: 1.4 },
+  adminTitle: { marginTop: 5, color: '#000000', fontSize: 16, fontWeight: '800' },
+  adminArrow: { color: '#0A7EA4', fontSize: 28, fontWeight: '300' },
+  card: { marginTop: 13, padding: 16, borderWidth: 0, borderColor: '#E5E5EA', borderRadius: 17, backgroundColor: '#FFFFFF' },
   cardHeading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  cardTitle: { color: '#F4F6F3', fontSize: 16, fontWeight: '700' },
-  goalValue: { marginTop: 6, color: '#73E7FF', fontSize: 14, fontWeight: '700' },
-  outlineButton: { paddingHorizontal: 14, paddingVertical: 9, borderWidth: 1, borderColor: '#00D4FF', borderRadius: 11 },
-  outlineButtonText: { color: '#73E7FF', fontSize: 11, fontWeight: '700' },
+  cardTitle: { color: '#000000', fontSize: 16, fontWeight: '700' },
+  goalValue: { marginTop: 6, color: '#0A7EA4', fontSize: 16, fontWeight: '700' },
+  outlineButton: { paddingHorizontal: 14, paddingVertical: 9, borderWidth: 1, borderColor: '#0A7EA4', borderRadius: 11 },
+  outlineButtonText: { color: '#0A7EA4', fontSize: 13, fontWeight: '700' },
   measurementRow: { flexDirection: 'row', gap: 10, marginTop: 17 },
   singleField: { marginTop: 17 },
-  optionTitle: { marginTop: 20, color: '#CDD7DD', fontSize: 11, fontWeight: '600' },
-  optional: { color: '#657681', fontSize: 9 },
-  fieldError: { marginTop: 7, color: '#FF7676', fontSize: 10 },
+  optionTitle: { marginTop: 20, color: '#3A3A3C', fontSize: 13, fontWeight: '600' },
+  optional: { color: '#6C6C70', fontSize: 11 },
+  fieldError: { marginTop: 7, color: '#D70015', fontSize: 12 },
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 9 },
-  chip: { minWidth: 55, alignItems: 'center', paddingHorizontal: 12, paddingVertical: 10, borderWidth: 1, borderColor: '#294653', borderRadius: 20, backgroundColor: '#050A0F' },
-  selectedChip: { borderColor: '#00D4FF', backgroundColor: '#00D4FF' },
-  chipText: { color: '#AAB7BF', fontSize: 11, fontWeight: '600' },
-  selectedChipText: { color: '#050A0F' },
-  success: { marginTop: 13, color: '#73E7FF', fontSize: 12, fontWeight: '600' },
-  saveButton: { minHeight: 55, alignItems: 'center', justifyContent: 'center', marginTop: 14, borderRadius: 15, backgroundColor: '#00D4FF' },
+  chip: { minWidth: 55, alignItems: 'center', paddingHorizontal: 12, paddingVertical: 10, borderWidth: 0, borderColor: '#E5E5EA', borderRadius: 20, backgroundColor: '#F2F2F7' },
+  selectedChip: { borderColor: '#0A7EA4', backgroundColor: '#0A7EA4' },
+  chipText: { color: '#6C6C70', fontSize: 13, fontWeight: '600' },
+  selectedChipText: { color: '#FFFFFF' },
+  success: { marginTop: 13, color: '#0A7EA4', fontSize: 14, fontWeight: '600' },
+  saveButton: { minHeight: 55, alignItems: 'center', justifyContent: 'center', marginTop: 14, borderRadius: 15, backgroundColor: '#0A7EA4' },
   disabledButton: { opacity: 0.5 },
-  saveText: { color: '#050A0F', fontSize: 15, fontWeight: '700' },
-  previewNote: { marginTop: 12, color: '#556772', fontSize: 9, lineHeight: 15, textAlign: 'center' },
-  accountError: { marginTop: 14, color: '#FF7676', fontSize: 11, lineHeight: 17, textAlign: 'center' },
-  signOutButton: { minHeight: 50, alignItems: 'center', justifyContent: 'center', marginTop: 14, borderWidth: 1, borderColor: '#6B3138', borderRadius: 14 },
-  signOutText: { color: '#FF8D98', fontSize: 13, fontWeight: '700' },
+  saveText: { color: '#FFFFFF', fontSize: 15, fontWeight: '700' },
+  previewNote: { marginTop: 12, color: '#6C6C70', fontSize: 11, lineHeight: 15, textAlign: 'center' },
+  accountError: { marginTop: 14, color: '#D70015', fontSize: 13, lineHeight: 17, textAlign: 'center' },
+  signOutButton: { minHeight: 50, alignItems: 'center', justifyContent: 'center', marginTop: 14, borderWidth: 1, borderColor: '#F2B8BE', borderRadius: 14 },
+  signOutText: { color: '#D70015', fontSize: 15, fontWeight: '700' },
   legalRow: { flexDirection: 'row', gap: 9, marginTop: 15 },
-  legalButton: { flex: 1, minHeight: 46, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8, borderWidth: 1, borderColor: '#294653', borderRadius: 12, backgroundColor: '#0A1219' },
-  legalText: { color: '#A7B5BD', fontSize: 10, fontWeight: '600', textAlign: 'center' },
-  deleteAccountCard: { marginTop: 28, padding: 16, borderWidth: 1, borderColor: '#6B3138', borderRadius: 17, backgroundColor: '#1A1013' },
-  deleteAccountTitle: { color: '#FF8D98', fontSize: 15, fontWeight: '700' },
-  deleteAccountDescription: { marginTop: 8, color: '#B89A9E', fontSize: 10, lineHeight: 17 },
-  deleteConfirmationInput: { minHeight: 48, marginTop: 14, paddingHorizontal: 13, borderWidth: 1, borderColor: '#6B3138', borderRadius: 12, color: '#F4F6F3', backgroundColor: '#090709', fontSize: 13, letterSpacing: 1.5 },
-  deleteAccountButton: { minHeight: 50, alignItems: 'center', justifyContent: 'center', marginTop: 11, borderWidth: 1, borderColor: '#FF6673', borderRadius: 13 },
-  deleteAccountButtonText: { color: '#FF8D98', fontSize: 13, fontWeight: '700' },
+  legalButton: { flex: 1, minHeight: 46, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8, borderWidth: 0, borderColor: '#E5E5EA', borderRadius: 12, backgroundColor: '#FFFFFF' },
+  legalText: { color: '#6C6C70', fontSize: 12, fontWeight: '600', textAlign: 'center' },
+  deleteAccountCard: { marginTop: 28, padding: 16, borderWidth: 1, borderColor: '#F2B8BE', borderRadius: 17, backgroundColor: '#FDECEE' },
+  deleteAccountTitle: { color: '#D70015', fontSize: 15, fontWeight: '700' },
+  deleteAccountDescription: { marginTop: 8, color: '#6C6C70', fontSize: 12, lineHeight: 17 },
+  deleteConfirmationInput: { minHeight: 48, marginTop: 14, paddingHorizontal: 13, borderWidth: 1, borderColor: '#F2B8BE', borderRadius: 12, color: '#000000', backgroundColor: '#F2F2F7', fontSize: 15, letterSpacing: 1.5 },
+  deleteAccountButton: { minHeight: 50, alignItems: 'center', justifyContent: 'center', marginTop: 11, borderWidth: 1, borderColor: '#D70015', borderRadius: 13 },
+  deleteAccountButtonText: { color: '#D70015', fontSize: 15, fontWeight: '700' },
 });
