@@ -34,7 +34,7 @@ export function ProfileNumberField({
           keyboardType="decimal-pad"
           onChangeText={(text) => onChangeText(sanitizeDecimalInput(text))}
           placeholder={placeholder}
-          placeholderTextColor="#657681"
+          placeholderTextColor="#6C6C70"
           style={styles.input}
           value={value}
         />
@@ -48,20 +48,20 @@ export function ProfileNumberField({
 const styles = StyleSheet.create({
   field: { flex: 1, minWidth: 130 },
   labelRow: { flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 8 },
-  label: { color: '#E8EBE8', fontSize: 13, fontWeight: '600' },
-  required: { color: '#73E7FF', fontSize: 10, fontWeight: '700' },
-  optional: { color: '#72828D', fontSize: 10, fontWeight: '600' },
+  label: { color: '#000000', fontSize: 15, fontWeight: '600' },
+  required: { color: '#0A7EA4', fontSize: 12, fontWeight: '700' },
+  optional: { color: '#6C6C70', fontSize: 12, fontWeight: '600' },
   inputWrap: {
     minHeight: 54,
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: '#294653',
+    borderWidth: 0,
+    borderColor: '#E5E5EA',
     borderRadius: 13,
-    backgroundColor: '#050A0F',
+    backgroundColor: '#F2F2F7',
   },
-  inputError: { borderColor: '#FF7676' },
-  input: { flex: 1, minWidth: 0, paddingHorizontal: 14, color: '#F4F6F3', fontSize: 16 },
-  unit: { paddingRight: 14, color: '#8B9CA6', fontSize: 12, fontWeight: '700' },
-  error: { marginTop: 6, color: '#FF7676', fontSize: 11, lineHeight: 16 },
+  inputError: { borderColor: '#D70015' },
+  input: { flex: 1, minWidth: 0, paddingHorizontal: 14, color: '#000000', fontSize: 16 },
+  unit: { paddingRight: 14, color: '#6C6C70', fontSize: 14, fontWeight: '700' },
+  error: { marginTop: 6, color: '#D70015', fontSize: 13, lineHeight: 16 },
 });

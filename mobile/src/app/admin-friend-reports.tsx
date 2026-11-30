@@ -22,13 +22,13 @@ export default function AdminFriendReportsScreen(){
     try{const token=await tokenRef.current();if(!token)throw Error('ログインしてください。');await apiRequest('/api/admin/friend-reports',{token,method:'POST',body:JSON.stringify({reportId,action})});await load();}
     catch(e){setError(e instanceof Error?e.message:'更新できませんでした。');}finally{setBusy(false);}
   }
-  const text={color:'#F4F6F3',fontSize:15};
-  return <SafeAreaView style={{flex:1,backgroundColor:'#050A0F'}}><ScrollView contentContainerStyle={{padding:24,gap:18}}>
+  const text={color:'#000000',fontSize:15};
+  return <SafeAreaView style={{flex:1,backgroundColor:'#F2F2F7'}}><ScrollView contentContainerStyle={{padding:24,gap:18}}>
     <Button busy={busy} label="‹ 運営ダッシュボード" onPress={()=>router.back()}/><Text style={{...text,fontSize:25,fontWeight:'700'}}>友達機能の通報対応</Text>
     <Text style={text}>未対応を優先して最大200件表示。対象の表示名・共有記録を確認し、必要なら共有を停止してください。通報は毎日確認し、放置しないでください。</Text>
-    <Button busy={busy} label="更新する" onPress={()=>{void load();}}/>{busy&&<ActivityIndicator color="#73E7FF"/>}{!!error&&<Text style={{color:'#ff8e83'}}>{error}</Text>}
+    <Button busy={busy} label="更新する" onPress={()=>{void load();}}/>{busy&&<ActivityIndicator color="#0A7EA4"/>}{!!error&&<Text style={{color:'#D70015'}}>{error}</Text>}
     {!busy&&!error&&!reports.length&&<Text style={text}>通報はありません。</Text>}
-    {reports.map(r=><View key={r.id} style={{padding:18,gap:10,borderRadius:16,borderWidth:1,borderColor:'#203441',backgroundColor:'#0C151D'}}>
+    {reports.map(r=><View key={r.id} style={{padding:18,gap:10,borderRadius:16,borderWidth: 0,borderColor:'#E5E5EA',backgroundColor:'#FFFFFF'}}>
       <Text style={{...text,fontWeight:'700'}}>{r.name}：{labels[r.reason]??r.reason}</Text><Text selectable style={text}>対象ID：{r.targetId}</Text><Text selectable style={text}>通報者ID：{r.reporterId}</Text>
       {!!r.exerciseNames?.length&&<Text style={text}>通報時に共有された種目名：{r.exerciseNames.join('、')}</Text>}
       <Text style={text}>{new Date(r.createdAt).toLocaleString('ja-JP')}／{r.status==='pending'?'未対応':'対応済み'}／{r.suspended?'共有停止中':'共有停止なし'}</Text>
@@ -37,4 +37,4 @@ export default function AdminFriendReportsScreen(){
     </View>)}
   </ScrollView></SafeAreaView>;
 }
-function Button({label,onPress,busy}:{label:string;onPress:()=>void;busy:boolean}){return <Pressable disabled={busy} onPress={onPress}><Text style={{color:'#73E7FF',paddingVertical:10,opacity:busy?0.5:1}}>{label}</Text></Pressable>;}
+function Button({label,onPress,busy}:{label:string;onPress:()=>void;busy:boolean}){return <Pressable disabled={busy} onPress={onPress}><Text style={{color:'#0A7EA4',paddingVertical:10,opacity:busy?0.5:1}}>{label}</Text></Pressable>;}

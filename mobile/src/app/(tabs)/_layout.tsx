@@ -10,7 +10,7 @@ export default function MainTabs() {
   useEffect(() => { void refreshFriends(); void refreshAnalyses(); }, [refreshFriends, refreshAnalyses]);
   return <Tabs initialRouteName="training" detachInactiveScreens={false}
     screenOptions={{ headerShown: false, lazy: false, animation: 'none', freezeOnBlur: false,
-      sceneStyle: { backgroundColor: '#050A0F' } }}
+      sceneStyle: { backgroundColor: '#F2F2F7' } }}
     tabBar={({ navigation }) => <BottomNavigation onNavigate={href => navigation.navigate(href.slice(1))} />}>
     <Tabs.Screen name="training" />
     <Tabs.Screen name="food" />

@@ -33,14 +33,14 @@ export function FoodCalendar({ selectedDate, onSelect }: { selectedDate: string;
 }
 
 const styles = StyleSheet.create({
-  card: { padding: 10, borderWidth: 1, borderColor: '#203441', borderRadius: 17, backgroundColor: '#091118' },
+  card: { padding: 10, borderWidth: 0, borderColor: '#E5E5EA', borderRadius: 17, backgroundColor: '#FFFFFF' },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   button: { minHeight: 44, paddingHorizontal: 8, justifyContent: 'center' },
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
   cell: { width: '14.285714%', minHeight: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 10 },
-  selected: { backgroundColor: '#125169' },
-  title: { color: '#F4F6F3', fontSize: 14, fontWeight: '600' },
-  muted: { color: '#99AAB4', fontSize: 12 },
-  blue: { color: '#73E7FF', fontSize: 13 },
-  note: { color: '#99AAB4', fontSize: 11, marginVertical: 10, textAlign: 'center' },
+  selected: { backgroundColor: '#A9D6E5' },
+  title: { color: '#000000', fontSize: 16, fontWeight: '600' },
+  muted: { color: '#6C6C70', fontSize: 14 },
+  blue: { color: '#0A7EA4', fontSize: 15 },
+  note: { color: '#6C6C70', fontSize: 13, marginVertical: 10, textAlign: 'center' },
 });

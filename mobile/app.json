@@ -6,8 +6,8 @@
     "orientation": "portrait",
     "icon": "./assets/images/kintore-pas-icon-v3-1024.png",
     "scheme": "kintorepas",
-    "userInterfaceStyle": "dark",
-    "backgroundColor": "#050A0F",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F2F2F7",
     "ios": {
       "icon": "./assets/images/kintore-pas-icon-v3-1024.png",
       "bundleIdentifier": "com.kintorepas.app",

@@ -115,10 +115,10 @@ export function SubscriptionPurchasePanel({ appAccountToken, productId, token, o
       {allowPurchase ? <Text style={styles.note}>無料体験とは別の月額契約です。購入を確定すると課金が始まり、毎月自動更新されます。</Text> : null}
       <Text style={styles.note}>{connected ? 'App Storeに接続済みです。' : 'App Storeへ接続しています。'}</Text>
       {allowPurchase ? <Pressable accessibilityRole="button" disabled={!connected || !product || isProcessing || isRestoring} onPress={() => { void purchase(); }} style={[styles.primary, (!connected || !product || isProcessing || isRestoring) && styles.disabled]}>
-        {isProcessing ? <ActivityIndicator color="#050A0F" /> : <Text style={styles.primaryText}>月額プランを購入する</Text>}
+        {isProcessing ? <ActivityIndicator color="#FFFFFF" /> : <Text style={styles.primaryText}>月額プランを購入する</Text>}
       </Pressable> : null}
       <Pressable accessibilityRole="button" disabled={!connected || isProcessing || isRestoring} onPress={() => { void restore(); }} style={[styles.secondary, (!connected || isProcessing || isRestoring) && styles.disabled]}>
-        {isRestoring ? <ActivityIndicator color="#73E7FF" /> : <Text style={styles.secondaryText}>購入を復元する</Text>}
+        {isRestoring ? <ActivityIndicator color="#0A7EA4" /> : <Text style={styles.secondaryText}>購入を復元する</Text>}
       </Pressable>
       {message ? <Text accessibilityLiveRegion="polite" style={styles.message}>{message}</Text> : null}
     </View>
@@ -126,13 +126,13 @@ export function SubscriptionPurchasePanel({ appAccountToken, productId, token, o
 }
 
 const styles = StyleSheet.create({
-  card: { marginTop: 16, padding: 17, borderWidth: 1, borderColor: '#1E6076', borderRadius: 15, backgroundColor: '#081821' },
-  title: { color: '#00D4FF', fontSize: 20, fontWeight: '800' },
-  note: { marginTop: 7, color: '#80929C', fontSize: 10 },
-  primary: { minHeight: 52, alignItems: 'center', justifyContent: 'center', marginTop: 16, borderRadius: 14, backgroundColor: '#00D4FF' },
-  primaryText: { color: '#050A0F', fontSize: 13, fontWeight: '800' },
-  secondary: { minHeight: 50, alignItems: 'center', justifyContent: 'center', marginTop: 10, borderWidth: 1, borderColor: '#00D4FF', borderRadius: 14 },
-  secondaryText: { color: '#73E7FF', fontSize: 13, fontWeight: '700' },
+  card: { marginTop: 16, padding: 17, borderWidth: 1, borderColor: '#A9D6E5', borderRadius: 15, backgroundColor: '#FFFFFF' },
+  title: { color: '#0A7EA4', fontSize: 20, fontWeight: '800' },
+  note: { marginTop: 7, color: '#6C6C70', fontSize: 12 },
+  primary: { minHeight: 52, alignItems: 'center', justifyContent: 'center', marginTop: 16, borderRadius: 14, backgroundColor: '#0A7EA4' },
+  primaryText: { color: '#FFFFFF', fontSize: 15, fontWeight: '800' },
+  secondary: { minHeight: 50, alignItems: 'center', justifyContent: 'center', marginTop: 10, borderWidth: 1, borderColor: '#0A7EA4', borderRadius: 14 },
+  secondaryText: { color: '#0A7EA4', fontSize: 15, fontWeight: '700' },
   disabled: { opacity: 0.5 },
-  message: { marginTop: 12, color: '#A7B5BD', fontSize: 11, lineHeight: 18 },
+  message: { marginTop: 12, color: '#6C6C70', fontSize: 13, lineHeight: 18 },
 });

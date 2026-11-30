@@ -59,7 +59,7 @@ export default function FriendCalendarScreen() {
     </View>
     <View style={s.loading}>
       {error ? <View style={s.card}><Text style={s.error}>{error}</Text><Pressable accessibilityRole="button" onPress={() => setRevision(v => v + 1)}><Text style={s.link}>もう一度試す</Text></Pressable></View>
-        : <View accessibilityRole="progressbar" accessibilityLabel="カレンダーを読み込み中" style={s.loadingMessage}><ActivityIndicator color="#73E7FF"/><Text style={s.muted}>カレンダーを読み込み中…</Text></View>}
+        : <View accessibilityRole="progressbar" accessibilityLabel="カレンダーを読み込み中" style={s.loadingMessage}><ActivityIndicator color="#0A7EA4"/><Text style={s.muted}>カレンダーを読み込み中…</Text></View>}
     </View>
   </SafeAreaView>;
   return <SafeAreaView style={s.screen}><ScrollView contentContainerStyle={s.content}>
@@ -83,11 +83,11 @@ export default function FriendCalendarScreen() {
   </ScrollView></SafeAreaView>;
 }
 const s = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#050A0F' }, content: { padding: 20, paddingBottom: 100, gap: 16 },
+  screen: { flex: 1, backgroundColor: '#F2F2F7' }, content: { padding: 20, paddingBottom: 100, gap: 16 },
   loading: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 20 }, loadingMessage: { alignItems: 'center', gap: 16 },
-  title: { color: '#F4F6F3', fontSize: 26, fontWeight: '800' }, heading: { color: '#F4F6F3', fontSize: 17, fontWeight: '700' }, eyebrow: { color: '#73E7FF', fontSize: 12, letterSpacing: 2 },
-  link: { color: '#73E7FF', fontSize: 17, paddingVertical: 10 }, muted: { color: '#939DA5', fontSize: 13, lineHeight: 22 }, error: { color: '#ff8e83' },
-  card: { backgroundColor: '#0C151D', borderColor: '#24323C', borderWidth: 1, borderRadius: 24, padding: 16, gap: 14 }, row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  title: { color: '#000000', fontSize: 26, fontWeight: '800' }, heading: { color: '#000000', fontSize: 17, fontWeight: '700' }, eyebrow: { color: '#0A7EA4', fontSize: 14, letterSpacing: 2 },
+  link: { color: '#0A7EA4', fontSize: 17, paddingVertical: 10 }, muted: { color: '#6C6C70', fontSize: 15, lineHeight: 22 }, error: { color: '#D70015' },
+  card: { backgroundColor: '#FFFFFF', borderColor: '#E5E5EA', borderWidth: 0, borderRadius: 24, padding: 16, gap: 14 }, row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   arrow: { minWidth: 44, minHeight: 44, alignItems: 'center' }, grid: { flexDirection: 'row', flexWrap: 'wrap' }, cell: { width: '14.2857%', minHeight: 48, alignItems: 'center', justifyContent: 'center' },
-  day: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' }, dayText: { color: '#F4F6F3', fontSize: 15 }, selected: { backgroundColor: '#00C7EB' }, selectedText: { color: '#050A0F', fontWeight: '700' }, dot: { width: 5, height: 5, borderRadius: 3, marginTop: 3 }, activeDot: { backgroundColor: '#00C7EB' }, disabled: { opacity: 0.3 }, exercise: { gap: 6, paddingTop: 14, borderTopWidth: 1, borderTopColor: '#24323C' },
+  day: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' }, dayText: { color: '#000000', fontSize: 15 }, selected: { backgroundColor: '#0A7EA4' }, selectedText: { color: '#FFFFFF', fontWeight: '700' }, dot: { width: 5, height: 5, borderRadius: 3, marginTop: 3 }, activeDot: { backgroundColor: '#0A7EA4' }, disabled: { opacity: 0.3 }, exercise: { gap: 6, paddingTop: 14, borderTopWidth: 1, borderTopColor: '#E5E5EA' },
 });

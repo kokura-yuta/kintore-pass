@@ -4,7 +4,7 @@ import Svg, { Circle, Line, Path, Text as SvgText } from 'react-native-svg';
 import { lineSegments, type ChartPoint } from '../../../shared/longChart';
 
 export const percentLabel = (value:number|null) => value===null?'データなし':`${value.toFixed(1)}%`;
-const averageColor='#B497FF', individualColor='#00C8FF';
+const averageColor='#6E4BD8', individualColor='#0A7EA4';
 export function RetentionLineChart({points,individual=false}:{points:ChartPoint[];individual?:boolean}) {
   const [width,setWidth]=useState(320);
   const [selected,setSelected]=useState<string|null>(null);
@@ -24,9 +24,9 @@ export function RetentionLineChart({points,individual=false}:{points:ChartPoint[
       {visible.flatMap((point,i)=>(['percent','individual'] as const).map(key=>{
         const value=point[key];if(value===null)return null;
         const x=35+i/Math.max(1,points.length-1)*(width-55),y=15+(1-value/average.max)*(height-45);
-        return <Circle key={`${point.start}-${key}`} cx={x} cy={y} r={points.length<=32?5:2.5} fill={key==='percent'?averageColor:individualColor} stroke="#0C151D" strokeWidth={1} onPress={()=>setSelected(point.start)}/>;
+        return <Circle key={`${point.start}-${key}`} cx={x} cy={y} r={points.length<=32?5:2.5} fill={key==='percent'?averageColor:individualColor} stroke="#FFFFFF" strokeWidth={1} onPress={()=>setSelected(point.start)}/>;
       }))}
-      {labelIndexes.map(i=><SvgText key={i} x={35+i/Math.max(1,points.length-1)*(width-55)} y={height-7} textAnchor={i===0?'start':i===points.length-1?'end':'middle'} fill="#94AAB5" fontSize={11}>{points[i].start.slice(2)}</SvgText>)}
+      {labelIndexes.map(i=><SvgText key={i} x={35+i/Math.max(1,points.length-1)*(width-55)} y={height-7} textAnchor={i===0?'start':i===points.length-1?'end':'middle'} fill="#6C6C70" fontSize={11}>{points[i].start.slice(2)}</SvgText>)}
     </Svg>}
     <Text style={styles.muted}>縦軸：達成率（%）／横軸：日本時間の集計期間</Text>
     {hasData&&selectedPoint&&<Text style={styles.text}>{selectedPoint.start}　平均 {percentLabel(selectedPoint.percent)}{individual?` ／ 個人 ${percentLabel(selectedPoint.individual)}`:''}</Text>}
@@ -34,6 +34,6 @@ export function RetentionLineChart({points,individual=false}:{points:ChartPoint[
   </View>;
 }
 function ViewGrid({width,y,label}:{width:number;y:number;label:string}) {
-  return <><Line x1={35} x2={width-20} y1={y} y2={y} stroke="#283C49" strokeDasharray="4 5"/><SvgText x={30} y={y+4} textAnchor="end" fill="#94AAB5" fontSize={11}>{label}</SvgText></>;
+  return <><Line x1={35} x2={width-20} y1={y} y2={y} stroke="#E5E5EA" strokeDasharray="4 5"/><SvgText x={30} y={y+4} textAnchor="end" fill="#6C6C70" fontSize={11}>{label}</SvgText></>;
 }
-const styles=StyleSheet.create({card:{backgroundColor:'#0C151D',borderRadius:20,padding:14,gap:12,borderWidth:1,borderColor:'#203441'},legend:{flexDirection:'row',flexWrap:'wrap',gap:12},text:{color:'#F4F6F3',fontSize:13},muted:{color:'#94AAB5',fontSize:12},empty:{height:200,justifyContent:'center',gap:12}});
+const styles=StyleSheet.create({card:{backgroundColor:'#FFFFFF',borderRadius:20,padding:14,gap:12,borderWidth: 0,borderColor:'#E5E5EA'},legend:{flexDirection:'row',flexWrap:'wrap',gap:12},text:{color:'#000000',fontSize:13},muted:{color:'#6C6C70',fontSize:12},empty:{height:200,justifyContent:'center',gap:12}});

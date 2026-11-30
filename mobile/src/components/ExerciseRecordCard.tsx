@@ -96,7 +96,7 @@ function RecordInput({ inputType, onChangeText, unit, value }: { inputType: 'dec
         keyboardType={inputType === 'decimal' ? 'decimal-pad' : 'number-pad'}
         onChangeText={(text) => onChangeText(inputType === 'decimal' ? sanitizeDecimalInput(text) : sanitizeIntegerInput(text))}
         placeholder="0"
-        placeholderTextColor="#556772"
+        placeholderTextColor="#8E8E93"
         style={styles.input}
         value={value}
       />
@@ -106,33 +106,33 @@ function RecordInput({ inputType, onChangeText, unit, value }: { inputType: 'dec
 }
 
 const styles = StyleSheet.create({
-  card: { marginBottom: 12, padding: 15, borderWidth: 1, borderColor: '#203441', borderRadius: 17, backgroundColor: '#0C151D' },
+  card: { marginBottom: 12, padding: 16, borderWidth: 0, borderColor: '#E5E5EA', borderRadius: 14, backgroundColor: '#FFFFFF' },
   heading: { flexDirection: 'row', alignItems: 'center' },
-  numberBadge: { width: 31, height: 31, alignItems: 'center', justifyContent: 'center', borderRadius: 9, backgroundColor: '#13222D' },
-  number: { color: '#73E7FF', fontSize: 9, fontWeight: '700' },
+  numberBadge: { width: 30, height: 30, alignItems: 'center', justifyContent: 'center', borderRadius: 15, backgroundColor: '#FFEDE8' },
+  number: { color: '#C2370F', fontSize: 14, fontWeight: '700' },
   headingCopy: { flex: 1, marginLeft: 10 },
-  name: { color: '#F4F6F3', fontSize: 14, fontWeight: '700' },
-  meta: { marginTop: 3, color: '#72828D', fontSize: 10 },
-  removeButton: { paddingHorizontal: 7, paddingVertical: 8 },
-  removeText: { color: '#FF8D98', fontSize: 11, fontWeight: '600' },
-  previousBox: { flexDirection: 'row', alignItems: 'center', gap: 9, marginTop: 14, padding: 10, borderRadius: 11, backgroundColor: '#101C25' },
+  name: { color: '#000000', fontSize: 19, fontWeight: '700' },
+  meta: { marginTop: 2, color: '#6C6C70', fontSize: 13 },
+  removeButton: { minHeight: 32, justifyContent: 'center', paddingHorizontal: 12, borderRadius: 16, backgroundColor: '#EEEEF3' },
+  removeText: { color: '#6C6C70', fontSize: 13, fontWeight: '600' },
+  previousBox: { flexDirection: 'row', alignItems: 'center', gap: 9, marginTop: 14, padding: 10, borderRadius: 11, backgroundColor: '#F2F2F7' },
   previousCopy: { flex: 1 },
-  previousLabel: { color: '#72828D', fontSize: 8, fontWeight: '700', letterSpacing: 1 },
-  previousValue: { marginTop: 3, color: '#DDE1DD', fontSize: 10, fontWeight: '700' },
-  copyButton: { paddingHorizontal: 10, paddingVertical: 8, borderWidth: 1, borderColor: '#00D4FF', borderRadius: 9 },
-  copyButtonText: { color: '#73E7FF', fontSize: 9, fontWeight: '700' },
+  previousLabel: { color: '#6C6C70', fontSize: 12, fontWeight: '700' },
+  previousValue: { marginTop: 2, color: '#3A3A3C', fontSize: 14, fontWeight: '600' },
+  copyButton: { minHeight: 32, justifyContent: 'center', paddingHorizontal: 12, borderRadius: 16, backgroundColor: '#E4F2F7' },
+  copyButtonText: { color: '#0A7EA4', fontSize: 14, fontWeight: '700' },
   columnLabels: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 16, marginBottom: 6 },
-  columnLabel: { flex: 1, color: '#81939E', fontSize: 9, fontWeight: '600' },
+  columnLabel: { flex: 1, color: '#6C6C70', fontSize: 12, fontWeight: '600' },
   setColumn: { width: 30, flex: 0, textAlign: 'center' },
   deleteColumn: { width: 28 },
   setRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
-  setNumber: { color: '#73E7FF', fontSize: 12, fontWeight: '700', textAlign: 'center' },
-  inputWrap: { minHeight: 46, flex: 1, flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: '#294653', borderRadius: 11, backgroundColor: '#050A0F' },
-  input: { flex: 1, minWidth: 0, paddingLeft: 10, color: '#F4F6F3', fontSize: 14, fontWeight: '600' },
-  unit: { paddingRight: 8, color: '#657681', fontSize: 8, fontWeight: '600' },
+  setNumber: { color: '#6C6C70', fontSize: 16, fontWeight: '700', textAlign: 'center' },
+  inputWrap: { minHeight: 46, flex: 1, flexDirection: 'row', alignItems: 'center', borderWidth: 0, borderColor: '#E5E5EA', borderRadius: 11, backgroundColor: '#F2F2F7' },
+  input: { flex: 1, minWidth: 0, paddingLeft: 12, color: '#000000', fontSize: 17, fontWeight: '600' },
+  unit: { paddingRight: 10, color: '#6C6C70', fontSize: 13, fontWeight: '600' },
   deleteSetButton: { width: 28, height: 28, alignItems: 'center', justifyContent: 'center' },
-  deleteSetText: { color: '#FF8D98', fontSize: 18, fontWeight: '500' },
+  deleteSetText: { color: '#8E8E93', fontSize: 18, fontWeight: '500' },
   disabledDelete: { opacity: 0.2 },
-  addSetButton: { minHeight: 40, alignItems: 'center', justifyContent: 'center', marginTop: 5, borderWidth: 1, borderColor: '#294653', borderRadius: 11 },
-  addSetText: { color: '#73E7FF', fontSize: 11, fontWeight: '700' },
+  addSetButton: { minHeight: 44, alignItems: 'center', justifyContent: 'center', marginTop: 4, borderRadius: 11 },
+  addSetText: { color: '#0A7EA4', fontSize: 15, fontWeight: '700' },
 });

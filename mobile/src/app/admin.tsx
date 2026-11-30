@@ -98,7 +98,7 @@ export default function AdminScreen() {
 
         {isLoading && !data ? (
           <View style={styles.center}>
-            <ActivityIndicator color="#73E7FF" size="large" />
+            <ActivityIndicator color="#0A7EA4" size="large" />
             <Text style={styles.loadingText}>運営データを集計しています</Text>
           </View>
         ) : error && !data ? (
@@ -115,7 +115,7 @@ export default function AdminScreen() {
               <RefreshControl
                 onRefresh={() => void loadDashboard()}
                 refreshing={isLoading}
-                tintColor="#73E7FF"
+                tintColor="#0A7EA4"
               />
             }
             showsVerticalScrollIndicator={false}
@@ -280,40 +280,40 @@ function DataRow({ label, tone, value }: { label: string; tone?: 'cost'; value: 
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#050A0F' },
+  screen: { flex: 1, backgroundColor: '#F2F2F7' },
   safeArea: { flex: 1 },
-  header: { minHeight: 72, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 18, borderBottomWidth: 1, borderBottomColor: '#203441' },
+  header: { minHeight: 72, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 18, borderBottomWidth: 1, borderBottomColor: '#E5E5EA' },
   backButton: { paddingVertical: 10, paddingRight: 13 },
-  backText: { color: '#73E7FF', fontSize: 13, fontWeight: '700' },
+  backText: { color: '#0A7EA4', fontSize: 13, fontWeight: '700' },
   headerTitle: { flex: 1 },
-  eyebrow: { color: '#73E7FF', fontSize: 8, fontWeight: '800', letterSpacing: 1.5 },
-  title: { marginTop: 4, color: '#F4F6F3', fontSize: 21, fontWeight: '800' },
+  eyebrow: { color: '#0A7EA4', fontSize: 8, fontWeight: '800', letterSpacing: 1.5 },
+  title: { marginTop: 4, color: '#000000', fontSize: 21, fontWeight: '800' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
-  loadingText: { marginTop: 13, color: '#99AAB4', fontSize: 12 },
-  error: { color: '#FF8D98', fontSize: 13, lineHeight: 20, textAlign: 'center' },
-  retryButton: { marginTop: 18, paddingHorizontal: 25, paddingVertical: 13, borderRadius: 13, backgroundColor: '#00D4FF' },
-  retryText: { color: '#050A0F', fontWeight: '800' },
+  loadingText: { marginTop: 13, color: '#6C6C70', fontSize: 12 },
+  error: { color: '#D70015', fontSize: 13, lineHeight: 20, textAlign: 'center' },
+  retryButton: { marginTop: 18, paddingHorizontal: 25, paddingVertical: 13, borderRadius: 13, backgroundColor: '#0A7EA4' },
+  retryText: { color: '#FFFFFF', fontWeight: '800' },
   content: { padding: 18, paddingBottom: 40 },
-  updatedAt: { color: '#72828D', fontSize: 10, textAlign: 'right' },
-  warningCard: { marginTop: 13, padding: 15, borderWidth: 1, borderColor: '#80444B', borderRadius: 16, backgroundColor: '#211316' },
-  warningTitle: { color: '#FF8D98', fontSize: 14, fontWeight: '800' },
-  warningText: { marginTop: 8, color: '#DDB5B9', fontSize: 10, lineHeight: 16 },
+  updatedAt: { color: '#6C6C70', fontSize: 10, textAlign: 'right' },
+  warningCard: { marginTop: 13, padding: 15, borderWidth: 1, borderColor: '#C7C7CC', borderRadius: 16, backgroundColor: '#FDECEE' },
+  warningTitle: { color: '#D70015', fontSize: 14, fontWeight: '800' },
+  warningText: { marginTop: 8, color: '#D70015', fontSize: 10, lineHeight: 16 },
   metricGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 14 },
-  metricCard: { width: '48%', minHeight: 110, padding: 14, borderWidth: 1, borderRadius: 16, backgroundColor: '#0C151D' },
-  revenueCard: { borderColor: '#176A88' },
-  costCard: { borderColor: '#743840' },
-  profitCard: { borderColor: '#397155' },
-  metricLabel: { color: '#AAB7BF', fontSize: 10, fontWeight: '700' },
+  metricCard: { width: '48%', minHeight: 110, padding: 14, borderWidth: 1, borderRadius: 16, backgroundColor: '#FFFFFF' },
+  revenueCard: { borderColor: '#A9D6E5' },
+  costCard: { borderColor: '#C7C7CC' },
+  profitCard: { borderColor: '#C7C7CC' },
+  metricLabel: { color: '#6C6C70', fontSize: 10, fontWeight: '700' },
   metricValue: { marginTop: 9, fontSize: 20, fontWeight: '900' },
-  revenueText: { color: '#73E7FF' },
-  costText: { color: '#FF8D98' },
-  profitText: { color: '#74E6A5' },
-  metricNote: { marginTop: 7, color: '#657681', fontSize: 8, lineHeight: 12 },
-  section: { marginTop: 14, padding: 16, borderWidth: 1, borderColor: '#203441', borderRadius: 17, backgroundColor: '#0C151D' },
-  sectionTitle: { marginBottom: 8, color: '#F4F6F3', fontSize: 15, fontWeight: '800' },
-  kind: { marginBottom: 7, color: '#657681', fontSize: 9 },
-  dataRow: { minHeight: 40, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: '#203441' },
-  dataLabel: { flex: 1, color: '#AAB7BF', fontSize: 10 },
-  dataValue: { maxWidth: '52%', color: '#F4F6F3', fontSize: 11, fontWeight: '800', textAlign: 'right' },
-  empty: { color: '#657681', fontSize: 10 },
+  revenueText: { color: '#0A7EA4' },
+  costText: { color: '#D70015' },
+  profitText: { color: '#1E7D36' },
+  metricNote: { marginTop: 7, color: '#6C6C70', fontSize: 8, lineHeight: 12 },
+  section: { marginTop: 14, padding: 16, borderWidth: 0, borderColor: '#E5E5EA', borderRadius: 17, backgroundColor: '#FFFFFF' },
+  sectionTitle: { marginBottom: 8, color: '#000000', fontSize: 15, fontWeight: '800' },
+  kind: { marginBottom: 7, color: '#6C6C70', fontSize: 9 },
+  dataRow: { minHeight: 40, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: '#E5E5EA' },
+  dataLabel: { flex: 1, color: '#6C6C70', fontSize: 10 },
+  dataValue: { maxWidth: '52%', color: '#000000', fontSize: 11, fontWeight: '800', textAlign: 'right' },
+  empty: { color: '#6C6C70', fontSize: 10 },
 });
